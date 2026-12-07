@@ -1,3 +1,5 @@
+<img width="1499" height="1098" alt="Untitled" src="https://github.com/user-attachments/assets/39e342cd-f3f6-47c3-bf82-0655d0016a7c" />
+
 # e-Okul ve Vesikalık Toplu Fotoğraf Düzenleyici
 
 **%100 tarayıcı içi** ve **tam çevrimdışı** çalışan, **KVKK uyumlu** toplu fotoğraf boyutlandırma, kadrajlama ve arşivleme aracı. Harici bir sunucuya veya CDN'e ihtiyaç duymadan tüm görüntü işleme ve ZIP paketleme işlemlerini doğrudan kullanıcının tarayıcısında gerçekleştirir.
