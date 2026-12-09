@@ -3,7 +3,29 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>E-Okul ve Vesikalık Toplu Fotoğraf Düzenleyici</title>
+    <meta name="description" content="%100 tarayıcı içi ve tam çevrimdışı çalışan, KVKK uyumlu e-Okul ve vesikalık toplu fotoğraf düzenleyici. Kırpma, döndürme, akıllı KB optimizasyonu ve sınıf klasörlü PKZIP indirme.">
+    <meta name="theme-color" content="#0b3b8c" id="metaThemeColor">
+    <title>e-Okul ve Vesikalık Toplu Fotoğraf Düzenleyici</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b3b8c'/%3E%3Ccircle cx='32' cy='25' r='10' fill='%23f5b82e'/%3E%3Cpath d='M16 50c0-8.8 7.2-15 16-15s16 6.2 16 15' fill='%23ffffff'/%3E%3C/svg%3E">
+    <script>
+        (function () {
+            try {
+                var saved = localStorage.getItem('eokul_photo_prefs_v1');
+                var parsed = saved ? JSON.parse(saved) : null;
+                var theme = parsed && parsed.theme;
+                if (!theme && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+                    theme = 'dark';
+                }
+                if (theme === 'dark') {
+                    document.documentElement.setAttribute('data-theme', 'dark');
+                    var meta = document.getElementById('metaThemeColor');
+                    if (meta) meta.setAttribute('content', '#0f172a');
+                }
+            } catch (e) {
+                /* localStorage disabled */
+            }
+        })();
+    </script>
     <style>
         /* Tam Çevrimdışı Modern Tasarım Sistemi (Harici CDN Bağımlılığı Yoktur) */
         :root {
@@ -12,10 +34,17 @@
             --isik-blue-soft: #eff6ff;
             --isik-gold: #d48817;
             --isik-gold-light: #f5b82e;
-            --bg-main: #f8fafc;
+            --bg-main: #f1f5f9;
             --bg-card: #ffffff;
+            --bg-elevated: #f8fafc;
+            --bg-header: rgba(255, 255, 255, 0.88);
+            --bg-pill: #f1f5f9;
+            --bg-stage: #eef2f6;
+            --bg-stage-checker: #e2e8f0;
             --border-color: #e2e8f0;
-            --text-main: #1e293b;
+            --border-strong: #cbd5e1;
+            --text-main: #0f172a;
+            --text-secondary: #334155;
             --text-muted: #64748b;
             --emerald-bg: #ecfdf5;
             --emerald-border: #a7f3d0;
@@ -26,6 +55,53 @@
             --rose-bg: #fff1f2;
             --rose-border: #fecdd3;
             --rose-text: #be123c;
+            --info-bg: #eff6ff;
+            --info-border: #bfdbfe;
+            --info-text: #1e40af;
+            --folder-bg: #fef3c7;
+            --folder-border: #fde68a;
+            --folder-text: #92400e;
+            --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.05);
+            --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
+            --focus-ring: 0 0 0 3px rgba(11, 59, 140, 0.25);
+        }
+
+        [data-theme="dark"] {
+            --isik-blue: #3b82f6;
+            --isik-blue-hover: #60a5fa;
+            --isik-blue-soft: rgba(59, 130, 246, 0.14);
+            --isik-gold: #f59e0b;
+            --isik-gold-light: #fbbf24;
+            --bg-main: #0b1120;
+            --bg-card: #111827;
+            --bg-elevated: #1e293b;
+            --bg-header: rgba(17, 24, 39, 0.88);
+            --bg-pill: #1e293b;
+            --bg-stage: #0f172a;
+            --bg-stage-checker: #1e293b;
+            --border-color: #1f2937;
+            --border-strong: #334155;
+            --text-main: #f1f5f9;
+            --text-secondary: #cbd5e1;
+            --text-muted: #94a3b8;
+            --emerald-bg: rgba(16, 185, 129, 0.14);
+            --emerald-border: rgba(16, 185, 129, 0.35);
+            --emerald-text: #34d399;
+            --amber-bg: rgba(245, 158, 11, 0.14);
+            --amber-border: rgba(245, 158, 11, 0.35);
+            --amber-text: #fbbf24;
+            --rose-bg: rgba(244, 63, 94, 0.14);
+            --rose-border: rgba(244, 63, 94, 0.35);
+            --rose-text: #fb7185;
+            --info-bg: rgba(59, 130, 246, 0.14);
+            --info-border: rgba(59, 130, 246, 0.35);
+            --info-text: #93c5fd;
+            --folder-bg: rgba(245, 158, 11, 0.16);
+            --folder-border: rgba(245, 158, 11, 0.35);
+            --folder-text: #fcd34d;
+            --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+            --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.45);
+            --focus-ring: 0 0 0 3px rgba(96, 165, 250, 0.35);
         }
 
         *, *::before, *::after {
@@ -42,76 +118,90 @@
             display: flex;
             flex-direction: column;
             -webkit-font-smoothing: antialiased;
+            transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        :focus-visible {
+            outline: none;
+            box-shadow: var(--focus-ring);
         }
 
         /* Üst Başlık (Header) */
         .app-header {
-            background: var(--bg-card);
+            background: var(--bg-header);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
             border-bottom: 1px solid var(--border-color);
             position: sticky;
             top: 0;
             z-index: 30;
-            box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+            box-shadow: var(--shadow-sm);
         }
 
         .header-inner {
             max-width: 1460px;
             margin: 0 auto;
-            padding: 0.85rem 1.25rem;
+            padding: 0.8rem 1.25rem;
             display: flex;
             flex-wrap: wrap;
             align-items: center;
             justify-content: space-between;
-            gap: 0.875rem;
+            gap: 0.85rem;
         }
 
         .brand-box {
             display: flex;
             align-items: center;
-            gap: 0.875rem;
+            gap: 0.75rem;
+        }
+
+        .brand-logo {
+            width: 38px;
+            height: 38px;
+            border-radius: 0.75rem;
+            background: linear-gradient(135deg, var(--isik-blue), #1d4ed8);
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            box-shadow: 0 2px 8px rgba(11, 59, 140, 0.25);
         }
 
         .brand-title {
             margin: 0;
-            font-size: 1.12rem;
+            font-size: 1.08rem;
             font-weight: 800;
             color: var(--isik-blue);
             letter-spacing: -0.015em;
-            line-height: 1.25;
+            line-height: 1.22;
         }
 
         .brand-subtitle {
-            margin: 0.15rem 0 0 0;
-            font-size: 0.74rem;
+            margin: 0.12rem 0 0 0;
+            font-size: 0.73rem;
             color: var(--text-muted);
             font-weight: 500;
-        }
-
-        .brand-compiler {
-            margin: 0.12rem 0 0 0;
-            font-size: 0.72rem;
-            color: #334155;
-            font-weight: 600;
         }
 
         .header-actions {
             display: flex;
             flex-wrap: wrap;
             align-items: center;
-            gap: 0.6rem;
+            gap: 0.55rem;
         }
 
         .counter-pill {
             display: inline-flex;
             align-items: center;
             gap: 0.45rem;
-            background: #f1f5f9;
+            background: var(--bg-pill);
             border: 1px solid var(--border-color);
-            padding: 0.48rem 0.8rem;
+            padding: 0.45rem 0.75rem;
             border-radius: 0.75rem;
             font-size: 0.75rem;
             font-weight: 600;
-            color: #334155;
+            color: var(--text-secondary);
         }
 
         .status-dot {
@@ -126,9 +216,9 @@
             display: inline-flex;
             align-items: center;
             gap: 0.45rem;
-            background: #eff6ff;
-            border: 1px solid #bfdbfe;
-            padding: 0.46rem 0.78rem;
+            background: var(--info-bg);
+            border: 1px solid var(--info-border);
+            padding: 0.44rem 0.75rem;
             border-radius: 0.75rem;
             font-size: 0.74rem;
             font-weight: 700;
@@ -145,13 +235,12 @@
             margin: 0;
         }
 
-        /* Header İçi Mini İlerleme Göstergesi */
         .header-progress-pill {
             display: none;
             align-items: center;
             gap: 0.5rem;
-            background: #ecfdf5;
-            border: 1px solid #a7f3d0;
+            background: var(--emerald-bg);
+            border: 1px solid var(--emerald-border);
             padding: 0.44rem 0.75rem;
             border-radius: 0.75rem;
             font-size: 0.72rem;
@@ -166,7 +255,7 @@
         .header-progress-track {
             width: 64px;
             height: 6px;
-            background: #d1fae5;
+            background: rgba(16, 185, 129, 0.2);
             border-radius: 999px;
             overflow: hidden;
         }
@@ -183,11 +272,11 @@
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            gap: 0.42rem;
+            gap: 0.4rem;
             font-family: inherit;
             font-size: 0.75rem;
             font-weight: 700;
-            padding: 0.52rem 0.9rem;
+            padding: 0.5rem 0.88rem;
             border-radius: 0.75rem;
             border: 1px solid transparent;
             cursor: pointer;
@@ -196,14 +285,20 @@
         }
 
         .btn:disabled {
-            opacity: 0.52;
+            opacity: 0.5;
             cursor: not-allowed;
+        }
+
+        .btn-icon-only {
+            padding: 0.5rem;
+            width: 34px;
+            height: 34px;
         }
 
         .btn-primary {
             background: var(--isik-blue);
             color: #ffffff;
-            box-shadow: 0 1px 2px rgba(11, 59, 140, 0.2);
+            box-shadow: 0 1px 2px rgba(11, 59, 140, 0.25);
         }
 
         .btn-primary:hover:not(:disabled) {
@@ -221,25 +316,26 @@
         }
 
         .btn-outline {
-            background: #ffffff;
-            border-color: #cbd5e1;
-            color: #334155;
+            background: var(--bg-card);
+            border-color: var(--border-strong);
+            color: var(--text-secondary);
         }
 
         .btn-outline:hover:not(:disabled) {
-            background: #f8fafc;
-            border-color: #94a3b8;
+            background: var(--bg-elevated);
+            border-color: var(--text-muted);
         }
 
         .btn-soft-blue {
-            background: rgba(11, 59, 140, 0.08);
-            border-color: rgba(11, 59, 140, 0.18);
+            background: var(--isik-blue-soft);
+            border-color: var(--info-border);
             color: var(--isik-blue);
         }
 
         .btn-soft-blue:hover:not(:disabled) {
             background: var(--isik-blue);
             color: #ffffff;
+            border-color: var(--isik-blue);
         }
 
         .btn-danger-soft {
@@ -249,7 +345,7 @@
         }
 
         .btn-danger-soft:hover:not(:disabled) {
-            background: #ffe4e6;
+            filter: brightness(0.95);
         }
 
         /* Ana Düzen */
@@ -258,12 +354,12 @@
             max-width: 1460px;
             width: 100%;
             margin: 0 auto;
-            padding: 1.35rem 1.25rem;
+            padding: 1.25rem;
         }
 
         .banner {
             display: none;
-            margin-bottom: 1.15rem;
+            margin-bottom: 1.1rem;
             padding: 0.72rem 1rem;
             border-radius: 0.875rem;
             border: 1px solid;
@@ -278,7 +374,7 @@
             display: flex;
         }
 
-        .banner-info { background: #eff6ff; border-color: #bfdbfe; color: #1e40af; }
+        .banner-info { background: var(--info-bg); border-color: var(--info-border); color: var(--info-text); }
         .banner-success { background: var(--emerald-bg); border-color: var(--emerald-border); color: var(--emerald-text); }
         .banner-warning { background: var(--amber-bg); border-color: var(--amber-border); color: var(--amber-text); }
         .banner-error { background: var(--rose-bg); border-color: var(--rose-border); color: var(--rose-text); }
@@ -286,7 +382,7 @@
         .layout-grid {
             display: grid;
             grid-template-columns: 1fr;
-            gap: 1.4rem;
+            gap: 1.35rem;
             align-items: start;
         }
 
@@ -301,17 +397,17 @@
             background: var(--bg-card);
             border: 1px solid var(--border-color);
             border-radius: 1rem;
-            padding: 1.2rem;
-            box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03);
+            padding: 1.15rem;
+            box-shadow: var(--shadow-sm);
             display: flex;
             flex-direction: column;
-            gap: 1.2rem;
+            gap: 1.1rem;
         }
 
         @media (min-width: 1024px) {
             .control-panel {
                 position: sticky;
-                top: 5.2rem;
+                top: 5.1rem;
             }
         }
 
@@ -319,8 +415,8 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            padding-bottom: 0.72rem;
-            border-bottom: 1px solid #f1f5f9;
+            padding-bottom: 0.7rem;
+            border-bottom: 1px solid var(--border-color);
         }
 
         .panel-title {
@@ -336,7 +432,7 @@
         .spec-badge {
             font-size: 0.7rem;
             font-weight: 700;
-            background: rgba(11, 59, 140, 0.1);
+            background: var(--isik-blue-soft);
             color: var(--isik-blue);
             padding: 0.24rem 0.58rem;
             border-radius: 0.5rem;
@@ -345,18 +441,18 @@
         .panel-section {
             display: flex;
             flex-direction: column;
-            gap: 0.62rem;
+            gap: 0.6rem;
         }
 
         .panel-section + .panel-section {
-            padding-top: 1.05rem;
-            border-top: 1px solid #f1f5f9;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border-color);
         }
 
         .section-label {
             font-size: 0.78rem;
             font-weight: 800;
-            color: #334155;
+            color: var(--text-secondary);
             display: block;
         }
 
@@ -371,9 +467,9 @@
         .form-select, .form-input {
             width: 100%;
             border-radius: 0.75rem;
-            border: 1px solid #cbd5e1;
-            background: #f8fafc;
-            padding: 0.52rem 0.72rem;
+            border: 1px solid var(--border-strong);
+            background: var(--bg-elevated);
+            padding: 0.5rem 0.72rem;
             font-family: inherit;
             font-size: 0.75rem;
             font-weight: 600;
@@ -384,8 +480,8 @@
         .form-select:focus, .form-input:focus {
             outline: none;
             border-color: var(--isik-blue);
-            background: #ffffff;
-            box-shadow: 0 0 0 3px rgba(11, 59, 140, 0.1);
+            background: var(--bg-card);
+            box-shadow: var(--focus-ring);
         }
 
         .two-col-grid {
@@ -400,13 +496,28 @@
         }
 
         .info-callout {
-            background: #eff6ff;
-            border: 1px solid #dbeafe;
+            background: var(--info-bg);
+            border: 1px solid var(--info-border);
             border-radius: 0.75rem;
             padding: 0.62rem 0.75rem;
             font-size: 0.7rem;
-            color: #475569;
+            color: var(--text-secondary);
             line-height: 1.45;
+        }
+
+        .prefix-row {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .prefix-row input[type="checkbox"] {
+            accent-color: var(--isik-blue);
+            width: 15px;
+            height: 15px;
+            cursor: pointer;
+            margin: 0;
+            flex-shrink: 0;
         }
 
         /* Kaydırıcılar (Sliders) */
@@ -421,7 +532,7 @@
             justify-content: space-between;
             align-items: center;
             font-size: 0.72rem;
-            color: #475569;
+            color: var(--text-muted);
             font-weight: 600;
         }
 
@@ -436,7 +547,7 @@
             appearance: none;
             width: 100%;
             height: 6px;
-            background: #e2e8f0;
+            background: var(--border-strong);
             border-radius: 999px;
             outline: none;
             cursor: pointer;
@@ -450,7 +561,7 @@
             border-radius: 50%;
             background: var(--isik-blue);
             border: 2px solid #ffffff;
-            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
             cursor: pointer;
             transition: transform 0.1s ease, background-color 0.15s ease;
         }
@@ -466,7 +577,7 @@
             border-radius: 50%;
             background: var(--isik-blue);
             border: 2px solid #ffffff;
-            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
             cursor: pointer;
         }
 
@@ -474,14 +585,14 @@
         .workspace {
             display: flex;
             flex-direction: column;
-            gap: 1.15rem;
+            gap: 1.1rem;
         }
 
         .drop-zone {
             background: var(--bg-card);
-            border: 2px dashed rgba(11, 59, 140, 0.35);
+            border: 2px dashed var(--border-strong);
             border-radius: 1rem;
-            padding: 1.65rem 1.25rem;
+            padding: 1.6rem 1.25rem;
             text-align: center;
             cursor: pointer;
             transition: all 0.2s ease;
@@ -489,15 +600,15 @@
 
         .drop-zone:hover, .drop-zone.drag-over {
             border-color: var(--isik-blue);
-            background: rgba(239, 246, 255, 0.65);
+            background: var(--isik-blue-soft);
         }
 
         .drop-icon-wrap {
             width: 46px;
             height: 46px;
-            margin: 0 auto 0.7rem auto;
+            margin: 0 auto 0.65rem auto;
             border-radius: 0.875rem;
-            background: rgba(11, 59, 140, 0.1);
+            background: var(--isik-blue-soft);
             color: var(--isik-blue);
             display: flex;
             align-items: center;
@@ -512,21 +623,21 @@
         }
 
         .drop-title {
-            margin: 0 0 0.32rem 0;
+            margin: 0 0 0.3rem 0;
             font-size: 0.98rem;
             font-weight: 800;
-            color: #1e293b;
+            color: var(--text-main);
         }
 
         .drop-desc {
             margin: 0 auto 0.95rem auto;
-            max-width: 580px;
+            max-width: 600px;
             font-size: 0.75rem;
             color: var(--text-muted);
         }
 
         .drop-desc code {
-            background: #f1f5f9;
+            background: var(--bg-pill);
             padding: 0.12rem 0.36rem;
             border-radius: 0.35rem;
             font-weight: 700;
@@ -551,31 +662,32 @@
             align-items: center;
             justify-content: space-between;
             gap: 0.75rem;
+            box-shadow: var(--shadow-sm);
         }
 
         .toolbar-group {
             display: flex;
             flex-wrap: wrap;
             align-items: center;
-            gap: 0.65rem;
+            gap: 0.6rem;
         }
 
         .toggle-label {
             display: inline-flex;
             align-items: center;
-            gap: 0.55rem;
+            gap: 0.5rem;
             cursor: pointer;
             user-select: none;
-            font-size: 0.76rem;
+            font-size: 0.75rem;
             font-weight: 700;
-            color: #334155;
+            color: var(--text-secondary);
         }
 
         .switch-track {
             position: relative;
             width: 36px;
             height: 20px;
-            background: #cbd5e1;
+            background: var(--border-strong);
             border-radius: 999px;
             transition: background-color 0.2s ease;
             flex-shrink: 0;
@@ -602,14 +714,63 @@
             transform: translateX(16px);
         }
 
+        .search-box {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            background: var(--bg-elevated);
+            border: 1px solid var(--border-strong);
+            border-radius: 0.7rem;
+            padding: 0.32rem 0.6rem;
+            color: var(--text-muted);
+        }
+
+        .search-box input {
+            border: none;
+            background: transparent;
+            font-family: inherit;
+            font-size: 0.73rem;
+            font-weight: 600;
+            color: var(--text-main);
+            width: 135px;
+            outline: none;
+        }
+
+        .filter-pills {
+            display: inline-flex;
+            background: var(--bg-elevated);
+            border: 1px solid var(--border-strong);
+            border-radius: 0.7rem;
+            padding: 0.16rem;
+            gap: 0.16rem;
+        }
+
+        .filter-pill {
+            border: none;
+            background: transparent;
+            color: var(--text-muted);
+            font-family: inherit;
+            font-size: 0.7rem;
+            font-weight: 700;
+            padding: 0.28rem 0.58rem;
+            border-radius: 0.55rem;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .filter-pill.active {
+            background: var(--isik-blue);
+            color: #ffffff;
+        }
+
         .bulk-folder-box {
             display: inline-flex;
             align-items: center;
             gap: 0.4rem;
-            background: #f8fafc;
-            border: 1px solid #cbd5e1;
+            background: var(--bg-elevated);
+            border: 1px solid var(--border-strong);
             border-radius: 0.7rem;
-            padding: 0.22rem 0.28rem 0.22rem 0.6rem;
+            padding: 0.2rem 0.25rem 0.2rem 0.55rem;
         }
 
         .bulk-folder-input {
@@ -619,7 +780,7 @@
             font-size: 0.73rem;
             font-weight: 600;
             color: var(--text-main);
-            width: 128px;
+            width: 118px;
             outline: none;
         }
 
@@ -642,7 +803,7 @@
         .progress-bar-bg {
             width: 100%;
             height: 8px;
-            background: #f1f5f9;
+            background: var(--bg-pill);
             border-radius: 999px;
             overflow: hidden;
         }
@@ -682,13 +843,14 @@
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            gap: 0.72rem;
-            box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
-            transition: box-shadow 0.15s ease;
+            gap: 0.7rem;
+            box-shadow: var(--shadow-sm);
+            transition: box-shadow 0.15s ease, border-color 0.15s ease;
         }
 
         .photo-card:hover {
-            box-shadow: 0 6px 16px rgba(15, 23, 42, 0.07);
+            box-shadow: var(--shadow-md);
+            border-color: var(--border-strong);
         }
 
         .card-top {
@@ -709,7 +871,7 @@
         .source-name {
             margin: 0;
             font-size: 0.65rem;
-            color: #94a3b8;
+            color: var(--text-muted);
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
@@ -720,9 +882,9 @@
             display: inline-flex;
             align-items: center;
             gap: 0.22rem;
-            background: #fef3c7;
-            border: 1px solid #fde68a;
-            color: #92400e;
+            background: var(--folder-bg);
+            border: 1px solid var(--folder-border);
+            color: var(--folder-text);
             font-size: 0.64rem;
             font-weight: 700;
             padding: 0.08rem 0.42rem;
@@ -737,7 +899,7 @@
             font-family: inherit;
             font-size: 0.64rem;
             font-weight: 700;
-            color: #92400e;
+            color: var(--folder-text);
             width: 72px;
             outline: none;
             padding: 0;
@@ -746,15 +908,15 @@
         .filename-editor {
             display: flex;
             align-items: center;
-            background: #f8fafc;
-            border: 1px solid #cbd5e1;
+            background: var(--bg-elevated);
+            border: 1px solid var(--border-strong);
             border-radius: 0.5rem;
             padding: 0.28rem 0.5rem;
         }
 
         .filename-editor:focus-within {
             border-color: var(--isik-blue);
-            background: #ffffff;
+            background: var(--bg-card);
         }
 
         .filename-input {
@@ -764,7 +926,7 @@
             font-family: inherit;
             font-size: 0.74rem;
             font-weight: 700;
-            color: #1e293b;
+            color: var(--text-main);
             outline: none;
         }
 
@@ -772,14 +934,14 @@
             font-family: monospace;
             font-size: 0.72rem;
             font-weight: 700;
-            color: #64748b;
+            color: var(--text-muted);
             flex-shrink: 0;
         }
 
         .icon-btn-delete {
             background: transparent;
             border: none;
-            color: #94a3b8;
+            color: var(--text-muted);
             padding: 0.35rem;
             border-radius: 0.5rem;
             cursor: pointer;
@@ -800,12 +962,12 @@
             width: 100%;
             border-radius: 0.75rem;
             padding: 0.62rem;
-            border: 1px solid #e2e8f0;
-            background-color: #f1f5f9;
-            background-image: linear-gradient(45deg, #e2e8f0 25%, transparent 25%),
-                              linear-gradient(-45deg, #e2e8f0 25%, transparent 25%),
-                              linear-gradient(45deg, transparent 75%, #e2e8f0 75%),
-                              linear-gradient(-45deg, transparent 75%, #e2e8f0 75%);
+            border: 1px solid var(--border-color);
+            background-color: var(--bg-stage);
+            background-image: linear-gradient(45deg, var(--bg-stage-checker) 25%, transparent 25%),
+                              linear-gradient(-45deg, var(--bg-stage-checker) 25%, transparent 25%),
+                              linear-gradient(45deg, transparent 75%, var(--bg-stage-checker) 75%),
+                              linear-gradient(-45deg, transparent 75%, var(--bg-stage-checker) 75%);
             background-size: 16px 16px;
             background-position: 0 0, 0 8px, 8px -8px, -8px 0px;
             display: flex;
@@ -818,16 +980,24 @@
             position: relative;
             display: inline-block;
             line-height: 0;
+            cursor: grab;
+            touch-action: none;
+            user-select: none;
+        }
+
+        .preview-wrapper:active {
+            cursor: grabbing;
         }
 
         .preview-img {
-            max-height: 172px;
+            max-height: 176px;
             width: auto;
             object-fit: contain;
             border-radius: 0.45rem;
-            border: 1px solid #cbd5e1;
+            border: 1px solid var(--border-strong);
             background: #ffffff;
-            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.14);
+            pointer-events: none;
         }
 
         .face-guide-overlay {
@@ -839,12 +1009,20 @@
             border-radius: 0.45rem;
         }
 
-        .compliance-pill {
+        .stage-meta-row {
             margin-top: 0.42rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.4rem;
+            flex-wrap: wrap;
+        }
+
+        .compliance-pill {
             display: inline-flex;
             align-items: center;
-            gap: 0.32rem;
-            padding: 0.16rem 0.58rem;
+            gap: 0.3rem;
+            padding: 0.16rem 0.56rem;
             border-radius: 999px;
             font-size: 0.65rem;
             font-weight: 700;
@@ -863,10 +1041,36 @@
             color: var(--amber-text);
         }
 
+        .rotate-btn-group {
+            display: inline-flex;
+            gap: 0.25rem;
+        }
+
+        .mini-icon-btn {
+            background: var(--bg-card);
+            border: 1px solid var(--border-strong);
+            color: var(--text-secondary);
+            width: 24px;
+            height: 24px;
+            border-radius: 0.45rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            padding: 0;
+            transition: all 0.15s ease;
+        }
+
+        .mini-icon-btn:hover {
+            border-color: var(--isik-blue);
+            color: var(--isik-blue);
+            background: var(--isik-blue-soft);
+        }
+
         /* Kart İçi Kaydırıcı Kutusu */
         .card-controls {
-            background: #f8fafc;
-            border: 1px solid #f1f5f9;
+            background: var(--bg-elevated);
+            border: 1px solid var(--border-color);
             border-radius: 0.75rem;
             padding: 0.6rem;
             display: flex;
@@ -885,7 +1089,7 @@
             font-weight: 800;
             text-transform: uppercase;
             letter-spacing: 0.04em;
-            color: #64748b;
+            color: var(--text-muted);
         }
 
         .link-btn {
@@ -909,7 +1113,7 @@
             align-items: center;
             justify-content: space-between;
             padding-top: 0.48rem;
-            border-top: 1px solid #f1f5f9;
+            border-top: 1px solid var(--border-color);
             font-size: 0.72rem;
         }
 
@@ -920,13 +1124,14 @@
             border-radius: 1rem;
             padding: 1.45rem;
             text-align: center;
+            box-shadow: var(--shadow-sm);
         }
 
         .empty-guide h3 {
             margin: 0 0 0.95rem 0;
             font-size: 0.9rem;
             font-weight: 800;
-            color: #1e293b;
+            color: var(--text-main);
         }
 
         .steps-grid {
@@ -943,8 +1148,8 @@
         }
 
         .step-card {
-            background: #f8fafc;
-            border: 1px solid #f1f5f9;
+            background: var(--bg-elevated);
+            border: 1px solid var(--border-color);
             border-radius: 0.75rem;
             padding: 0.85rem;
             font-size: 0.74rem;
@@ -972,7 +1177,7 @@
             background: var(--bg-card);
             border-top: 1px solid var(--border-color);
             padding: 0.95rem 1.25rem;
-            margin-top: 2.25rem;
+            margin-top: 2rem;
         }
 
         .footer-inner {
@@ -987,27 +1192,30 @@
             color: var(--text-muted);
         }
     </style>
-<script type="text/javascript" nonce="50564b4af01f49d19836d90ce3e" src="//local.adguard.org?ts=1796620855870&amp;type=content-script&amp;dmn=contribution.usercontent.google.com&amp;url=https%3A%2F%2Fcontribution.usercontent.google.com%2Fdownload%3Fc%3DCgxiYXJkX3N0b3JhZ2USUBINcmVzcG9uc2VfZGF0YRo_CjAzMWZmZmM2MGZlMTJjZGE4MDAwNjYyMDQ5MjJiNmFiYzA1ZmU1MTFiODAyNTFlNDASCxIHELrMpYPODhgB%26filename%3De-Okul_Toplu_Fotograf_Duzenleyici_v11_3.html%26opi%3D103135050%26authuser%3D1&amp;app=chrome.exe&amp;css=3&amp;js=1&amp;rel=1&amp;rji=1&amp;sbe=1&amp;stealth=1&amp;st-flash&amp;st-java&amp;st-dnt"></script><script type="text/javascript" nonce="50564b4af01f49d19836d90ce3e" src="//local.adguard.org?ts=1796620855870&amp;name=AdGuard%20Extra&amp;type=user-script"></script></head>
+</head>
 <body>
 
     <!-- Üst Başlık (Header) -->
     <header class="app-header">
         <div class="header-inner">
-            <!-- Sol: Uygulama Başlığı -->
             <div class="brand-box">
+                <div class="brand-logo" aria-hidden="true">
+                    <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 7a2 2 0 012-2h3l2-2h4l2 2h3a2 2 0 012 2v11a2 2 0 01-2 2H5a2 2 0 01-2-2V7z"></path>
+                        <circle cx="12" cy="13" r="3.5"></circle>
+                    </svg>
+                </div>
                 <div>
                     <h1 class="brand-title">e-Okul ve Vesikalık Toplu Fotoğraf Düzenleyici</h1>
-                    <p class="brand-subtitle">%100 Tarayıcı İçi İşlem &bull; KVKK Uyumlu &bull; Web Worker Streaming PKZIP</p>
-                    <p class="brand-compiler">Kodu derleyen: Timur SEÇER</p>
+                    <p class="brand-subtitle">%100 Tarayıcı İçi &bull; KVKK Uyumlu &bull; Web Worker PKZIP &bull; Timur SEÇER</p>
                 </div>
             </div>
 
-            <!-- Sağ Üst: Sayaç, ZIP Sınıf Klasörü Onayı, Listeyi Temizle, İlerleme Çubuğu ve ZIP İndir -->
             <div class="header-actions">
                 <div class="counter-pill">
                     <span class="status-dot"></span>
                     <span>İşlenen: <strong id="headerPhotoCount" style="color: var(--isik-blue);">0</strong> Fotoğraf</span>
-                    <span style="color: #cbd5e1;">|</span>
+                    <span style="color: var(--border-strong);">|</span>
                     <span id="headerTotalSize" style="font-family: monospace;">0 KB</span>
                 </div>
 
@@ -1016,20 +1224,29 @@
                     <span>ZIP'te Sınıf Klasörlerini Koru</span>
                 </label>
 
-                <!-- Header İlerleme Göstergesi -->
-                <div id="headerProgressPill" class="header-progress-pill">
+                <div id="headerProgressPill" class="header-progress-pill" role="status" aria-live="polite">
                     <div class="header-progress-track">
                         <div id="headerProgressFill" class="header-progress-fill"></div>
                     </div>
                     <span id="headerProgressText">0%</span>
                 </div>
 
+                <button type="button" id="themeToggleBtn" class="btn btn-outline btn-icon-only" title="Karanlık / Aydınlık Tema Değiştir" aria-label="Tema değiştir">
+                    <svg id="themeIconSun" class="hidden" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <circle cx="12" cy="12" r="4"></circle>
+                        <path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"></path>
+                    </svg>
+                    <svg id="themeIconMoon" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+                </button>
+
                 <button type="button" id="clearAllBtn" class="btn btn-danger-soft" disabled>
                     Listeyi Temizle
                 </button>
 
                 <button type="button" id="downloadZipBtn" class="btn btn-success" disabled>
-                    <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
                     </svg>
                     <span id="downloadZipText">Tümünü ZIP Olarak İndir</span>
@@ -1040,21 +1257,20 @@
 
     <!-- Ana İçerik Alanı -->
     <main class="main-container">
-        <!-- Bildirim Çubuğu -->
-        <div id="statusBanner" class="banner banner-info">
+        <div id="statusBanner" class="banner banner-info" role="status" aria-live="polite">
             <div style="display: flex; align-items: center; gap: 0.5rem;">
-                <span id="statusIcon">ℹ️</span>
+                <span id="statusIcon" aria-hidden="true">ℹ️</span>
                 <span id="statusMessage"></span>
             </div>
-            <button type="button" id="closeBannerBtn" class="link-btn" style="color: inherit;">Kapat</button>
+            <button type="button" id="closeBannerBtn" class="link-btn" style="color: inherit;" aria-label="Bildirimi kapat">Kapat</button>
         </div>
 
         <div class="layout-grid">
-            <!-- SOL KONTROL PANELİ (Yalnızca 2 Bölüm) -->
+            <!-- SOL KONTROL PANELİ -->
             <aside class="control-panel">
                 <div class="panel-header">
                     <h2 class="panel-title">
-                        <svg width="16" height="16" fill="none" stroke="var(--isik-gold)" stroke-width="2.2" viewBox="0 0 24 24">
+                        <svg width="16" height="16" fill="none" stroke="var(--isik-gold)" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"></path>
                         </svg>
                         Ölçü ve Kalite Ayarları
@@ -1073,7 +1289,6 @@
                         <option value="custom">Özel Ölçü (Piksel)</option>
                     </select>
 
-                    <!-- Özel Ölçü Piksel Girişleri -->
                     <div id="customDimensionBox" class="two-col-grid hidden">
                         <div>
                             <label for="customWidth" class="sub-label">Genişlik (px)</label>
@@ -1085,11 +1300,10 @@
                         </div>
                     </div>
 
-                    <!-- Varsayılan Kadraj Ayarları -->
-                    <div style="margin-top: 0.42rem; display: flex; flex-direction: column; gap: 0.62rem;">
+                    <div style="margin-top: 0.4rem; display: flex; flex-direction: column; gap: 0.6rem;">
                         <div class="slider-group">
                             <div class="slider-header">
-                                <span>Varsayılan Baş Payı / Dikey Hizalama</span>
+                                <label for="globalOffsetY">Varsayılan Baş Payı / Dikey Hizalama</label>
                                 <span id="globalOffsetYLabel" class="slider-val">-22</span>
                             </div>
                             <input type="range" id="globalOffsetY" min="-50" max="50" step="1" value="-22">
@@ -1097,14 +1311,14 @@
 
                         <div class="slider-group">
                             <div class="slider-header">
-                                <span>Varsayılan Yakınlaştırma (Zoom)</span>
+                                <label for="globalZoom">Varsayılan Yakınlaştırma (Zoom)</label>
                                 <span id="globalZoomLabel" class="slider-val">1.0x</span>
                             </div>
                             <input type="range" id="globalZoom" min="1.0" max="2.4" step="0.1" value="1.0">
                         </div>
 
                         <button type="button" id="reprocessAllBtn" class="btn btn-soft-blue" style="width: 100%;" disabled>
-                            <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
                             </svg>
                             Kadrajı Tümüne Uygula
@@ -1121,7 +1335,6 @@
                         <option value="custom_kb">Özel Boyut Aralığı (KB)</option>
                     </select>
 
-                    <!-- Özel KB Aralığı Girişleri -->
                     <div id="customSizeBox" class="two-col-grid hidden">
                         <div>
                             <label for="customMinKB" class="sub-label">Min (KB)</label>
@@ -1134,19 +1347,28 @@
                     </div>
 
                     <div class="info-callout">
-                        <strong style="color: var(--isik-blue);">Akıllı Sıkıştırma &amp; Meta Dolgu:</strong> Üst sınırı aşan fotoğraflar ikili arama (binary search) JPEG kalitesiyle optimize edilir. Alt sınırın altında kalan sade görseller ise pikselleri bozulmadan güvenli JPEG <code>COM (0xFFFE)</code> meta segmenti ile &ge;16 KB seviyesine tamamlanır.
+                        <strong style="color: var(--isik-blue);">Akıllı Sıkıştırma &amp; Meta Dolgu:</strong> Üst sınırı aşan fotoğraflar ikili arama (binary search) JPEG kalitesiyle optimize edilir. Alt sınırın altında kalan sade görseller ise pikselleri bozulmadan güvenli JPEG <code>COM (0xFFFE)</code> meta segmenti ile hedef KB seviyesine tamamlanır.
                     </div>
+                </div>
+
+                <!-- BÖLÜM 3: Dosya Ön Eki -->
+                <div class="panel-section">
+                    <span class="section-label">3. Çıkış Dosya Ön Eki</span>
+                    <label class="prefix-row" style="font-size: 0.74rem; font-weight: 600; color: var(--text-secondary); cursor: pointer;">
+                        <input type="checkbox" id="enablePrefixCheckbox" checked>
+                        <span>Dosya adlarına otomatik ön ek ekle</span>
+                    </label>
+                    <input type="text" id="customPrefixInput" class="form-input" value="e-Okul_" placeholder="Örn: e-Okul_">
                 </div>
             </aside>
 
             <!-- SAĞ ÇALIŞMA ALANI -->
             <section class="workspace">
-                <!-- Sürükle-Bırak ve Dosya/Klasör Seçim Alanı -->
-                <div id="dropZone" class="drop-zone">
+                <div id="dropZone" class="drop-zone" tabindex="0" role="button" aria-label="Fotoğrafları veya sınıf klasörlerini buraya sürükleyin ya da tıklayarak seçin">
                     <input type="file" id="fileInput" multiple accept="image/jpeg,image/png,image/webp,image/bmp" class="hidden">
                     <input type="file" id="folderInput" webkitdirectory directory mozdirectory msdirectory odirectory multiple class="hidden">
 
-                    <div class="drop-icon-wrap">
+                    <div class="drop-icon-wrap" aria-hidden="true">
                         <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"></path>
                         </svg>
@@ -1154,18 +1376,19 @@
 
                     <h2 class="drop-title">Fotoğrafları veya Sınıf Klasörlerini Buraya Sürükleyin</h2>
                     <p class="drop-desc">
-                        Alt klasörler (örn. <code>9-A</code>, <code>10-B</code>) otomatik algılanır. Tüm dosya adlarının başına otomatik <code>e-Okul_</code> ön eki eklenir (örn. <code>1045.png</code> &rarr; <code>e-Okul_1045.jpg</code>).
+                        Alt klasörler (örn. <code>9-A</code>, <code>10-B</code>) otomatik algılanır.
+                        <span id="dropPrefixHint">Dosya adlarının başına otomatik <code>e-Okul_</code> ön eki eklenir (örn. <code>1045.png</code> &rarr; <code>e-Okul_1045.jpg</code>).</span>
                     </p>
 
                     <div class="drop-buttons">
                         <button type="button" id="selectFilesBtn" class="btn btn-primary">
-                            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
                             </svg>
                             Fotoğrafları Seç
                         </button>
                         <button type="button" id="selectFolderBtn" class="btn btn-outline">
-                            <svg width="16" height="16" fill="none" stroke="var(--isik-gold)" stroke-width="2" viewBox="0 0 24 24">
+                            <svg width="16" height="16" fill="none" stroke="var(--isik-gold)" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z"></path>
                             </svg>
                             Klasör Seç
@@ -1179,33 +1402,45 @@
                         <label class="toggle-label">
                             <input type="checkbox" id="toggleFaceGuide" checked class="hidden">
                             <span class="switch-track"></span>
-                            <span>Vesikalık Yüz &amp; Göz Hizası Rehberi</span>
+                            <span>Yüz &amp; Göz Rehberi</span>
                         </label>
+
+                        <div class="search-box">
+                            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                                <circle cx="11" cy="11" r="7"></circle>
+                                <path stroke-linecap="round" d="M20 20l-3.5-3.5"></path>
+                            </svg>
+                            <input type="text" id="gallerySearchInput" placeholder="Dosya veya sınıf ara..." aria-label="Dosya veya sınıf ara">
+                        </div>
+
+                        <div class="filter-pills" role="group" aria-label="Uyumluluk filtresi">
+                            <button type="button" id="filterAllBtn" class="filter-pill active">Tümü</button>
+                            <button type="button" id="filterWarnBtn" class="filter-pill">Uyarılar (<span id="warnCountBadge">0</span>)</button>
+                        </div>
                     </div>
 
                     <div class="toolbar-group">
-                        <!-- Toplu Sınıf / Klasör Atama Aracı -->
                         <div class="bulk-folder-box" title="Listedeki tüm fotoğraflara aynı sınıf/klasör adını atayın">
-                            <svg width="14" height="14" fill="none" stroke="var(--isik-gold)" stroke-width="2.2" viewBox="0 0 24 24">
+                            <svg width="14" height="14" fill="none" stroke="var(--isik-gold)" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z"></path>
                             </svg>
-                            <input type="text" id="bulkFolderInput" class="bulk-folder-input" placeholder="Sınıf / Klasör (örn. 9-A)">
-                            <button type="button" id="applyBulkFolderBtn" class="btn btn-soft-blue" style="padding: 0.32rem 0.62rem; border-radius: 0.5rem;">
+                            <input type="text" id="bulkFolderInput" class="bulk-folder-input" placeholder="Sınıf (örn. 9-A)" aria-label="Toplu sınıf adı">
+                            <button type="button" id="applyBulkFolderBtn" class="btn btn-soft-blue" style="padding: 0.3rem 0.58rem; border-radius: 0.5rem;">
                                 Tümüne Ata
                             </button>
                         </div>
 
                         <button type="button" id="resetAllSettingsBtn" class="btn btn-outline">
-                            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M3 10h10a8 8 0 018 8v2M3 10l6 6m-6-6l6-6"></path>
                             </svg>
-                            Tüm Ayarları Sıfırla
+                            Ayarları Sıfırla
                         </button>
                     </div>
                 </div>
 
                 <!-- Ana Alan İlerleme Çubuğu -->
-                <div id="progressContainer" class="progress-card hidden">
+                <div id="progressContainer" class="progress-card hidden" role="status" aria-live="polite">
                     <div class="progress-top">
                         <span id="progressLabel">Fotoğraflar işleniyor...</span>
                         <span id="progressPercent" style="color: var(--isik-blue);">0%</span>
@@ -1218,23 +1453,29 @@
                 <!-- Önizleme Kartları Izgarası -->
                 <div id="previewGrid" class="preview-grid"></div>
 
+                <!-- Filtre Boş Durum Mesajı -->
+                <div id="emptyFilterState" class="empty-guide hidden">
+                    <h3>Arama veya filtre kriterine uyan fotoğraf bulunamadı.</h3>
+                    <button type="button" id="clearFiltersBtn" class="btn btn-soft-blue">Filtreyi Temizle</button>
+                </div>
+
                 <!-- Boş Durum Rehberi -->
                 <div id="emptyGuide" class="empty-guide">
                     <h3>Nasıl Kullanılır?</h3>
                     <div class="steps-grid">
                         <div class="step-card">
                             <span class="step-num">1</span>
-                            <strong style="display: block; color: #1e293b; margin-bottom: 0.2rem;">Ölçü ve KB Hedefi Seçin</strong>
+                            <strong style="display: block; color: var(--text-main); margin-bottom: 0.2rem;">Ölçü ve KB Hedefi Seçin</strong>
                             <span style="color: var(--text-muted);">Sol panelden e-Okul (133&times;171 px), Biyometrik veya özel piksel ile KB aralığını belirleyin.</span>
                         </div>
                         <div class="step-card">
                             <span class="step-num">2</span>
-                            <strong style="display: block; color: #1e293b; margin-bottom: 0.2rem;">Klasörleri veya Fotoğrafları Atın</strong>
-                            <span style="color: var(--text-muted);">Sınıf klasörleri otomatik tanınır; yüz rehberi ve kaydırıcılarla kadrajı hassaslaştırın.</span>
+                            <strong style="display: block; color: var(--text-main); margin-bottom: 0.2rem;">Kadrajı ve Yönü Ayarlayın</strong>
+                            <span style="color: var(--text-muted);">Önizleme üzerinde sürükleyip tekerlekle yakınlaştırın, 90&deg; döndürün veya kaydırıcılarla ince ayar yapın.</span>
                         </div>
                         <div class="step-card">
                             <span class="step-num gold">3</span>
-                            <strong style="display: block; color: #1e293b; margin-bottom: 0.2rem;">Web Worker ZIP ile İndirin</strong>
+                            <strong style="display: block; color: var(--text-main); margin-bottom: 0.2rem;">Web Worker ZIP ile İndirin</strong>
                             <span style="color: var(--text-muted);">Arka plan ZIP motoru arayüzü dondurmadan <code>sınıf/e-Okul_no.jpg</code> yapısında arşivi oluşturur.</span>
                         </div>
                     </div>
@@ -1246,7 +1487,7 @@
     <!-- Alt Bilgi -->
     <footer class="app-footer">
         <div class="footer-inner">
-            <span>e-Okul ve Vesikalık Toplu Fotoğraf Düzenleyici v11.3 &bull; %100 Yerel HTML5 Canvas İşleme</span>
+            <span>e-Okul ve Vesikalık Toplu Fotoğraf Düzenleyici v12.0 &bull; %100 Yerel HTML5 Canvas İşleme</span>
             <strong id="zipEngineBadge" style="color: var(--isik-blue);">Web Worker + Akış Tabanlı PKZIP Motoru (Çevrimdışı)</strong>
         </div>
     </footer>
@@ -1257,146 +1498,151 @@
          * 1. GELİŞMİŞ TAM ÇEVRİMDIŞI WEB WORKER + AKIŞ TABANLI PKZIP MOTORU
          * ============================================================================
          */
-        const ZIP_WORKER_SOURCE = `
-            const CRC_TABLE = (() => {
-                const table = new Uint32Array(256);
-                for (let i = 0; i < 256; i++) {
-                    let c = i;
-                    for (let k = 0; k < 8; k++) {
-                        c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
-                    }
-                    table[i] = c;
+        function makeCrcTable() {
+            const table = new Uint32Array(256);
+            for (let i = 0; i < 256; i++) {
+                let c = i;
+                for (let k = 0; k < 8; k++) {
+                    c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
                 }
-                return table;
-            })();
+                table[i] = c;
+            }
+            return table;
+        }
 
-            function computeCrc32(uint8Array) {
-                let crc = 0 ^ (-1);
-                for (let i = 0; i < uint8Array.length; i++) {
-                    crc = (crc >>> 8) ^ CRC_TABLE[(crc ^ uint8Array[i]) & 0xFF];
+        const CRC_TABLE = makeCrcTable();
+
+        function computeCrc32(uint8Array) {
+            let crc = 0 ^ (-1);
+            for (let i = 0; i < uint8Array.length; i++) {
+                crc = (crc >>> 8) ^ CRC_TABLE[(crc ^ uint8Array[i]) & 0xFF];
+            }
+            return (crc ^ (-1)) >>> 0;
+        }
+
+        function encodeDosDateTime(timestamp) {
+            const date = timestamp ? new Date(timestamp) : new Date();
+            const dosTime = ((date.getHours() & 0x1F) << 11) |
+                            ((date.getMinutes() & 0x3F) << 5) |
+                            ((Math.floor(date.getSeconds() / 2)) & 0x1F);
+            const dosDate = (((Math.max(1980, date.getFullYear()) - 1980) & 0x7F) << 9) |
+                            (((date.getMonth() + 1) & 0x0F) << 5) |
+                            (date.getDate() & 0x1F);
+            return { dosTime, dosDate };
+        }
+
+        function buildZipArchive(entries, onProgress) {
+            const encoder = new TextEncoder();
+            const streamParts = [];
+            const centralDirectory = [];
+            let offset = 0;
+            const total = entries.length;
+
+            for (let i = 0; i < total; i++) {
+                const entry = entries[i];
+                const data = entry.data instanceof Uint8Array ? entry.data : new Uint8Array(entry.data);
+                const nameBytes = encoder.encode(entry.path);
+                const crc = computeCrc32(data);
+                const { dosTime, dosDate } = encodeDosDateTime(entry.timestamp);
+                const size = data.length;
+
+                const localHeader = new Uint8Array(30 + nameBytes.length);
+                const lv = new DataView(localHeader.buffer);
+                lv.setUint32(0, 0x04034b50, true);
+                lv.setUint16(4, 20, true);
+                lv.setUint16(6, 0x0800, true);
+                lv.setUint16(8, 0, true);
+                lv.setUint16(10, dosTime, true);
+                lv.setUint16(12, dosDate, true);
+                lv.setUint32(14, crc, true);
+                lv.setUint32(18, size, true);
+                lv.setUint32(22, size, true);
+                lv.setUint16(26, nameBytes.length, true);
+                lv.setUint16(28, 0, true);
+                localHeader.set(nameBytes, 30);
+
+                streamParts.push(localHeader);
+                streamParts.push(data);
+
+                const centralRecord = new Uint8Array(46 + nameBytes.length);
+                const cv = new DataView(centralRecord.buffer);
+                cv.setUint32(0, 0x02014b50, true);
+                cv.setUint16(4, 20, true);
+                cv.setUint16(6, 20, true);
+                cv.setUint16(8, 0x0800, true);
+                cv.setUint16(10, 0, true);
+                cv.setUint16(12, dosTime, true);
+                cv.setUint16(14, dosDate, true);
+                cv.setUint32(16, crc, true);
+                cv.setUint32(20, size, true);
+                cv.setUint32(24, size, true);
+                cv.setUint16(28, nameBytes.length, true);
+                cv.setUint16(30, 0, true);
+                cv.setUint16(32, 0, true);
+                cv.setUint16(34, 0, true);
+                cv.setUint16(36, 0, true);
+                cv.setUint32(38, 0x20, true);
+                cv.setUint32(42, offset, true);
+                centralRecord.set(nameBytes, 46);
+
+                centralDirectory.push(centralRecord);
+                offset += localHeader.length + size;
+
+                if (onProgress && (i % 10 === 0 || i === total - 1)) {
+                    onProgress(Math.round(((i + 1) / total) * 95));
                 }
-                return (crc ^ (-1)) >>> 0;
             }
 
-            function encodeDosDateTime(timestamp) {
-                const date = timestamp ? new Date(timestamp) : new Date();
-                const dosTime = ((date.getHours() & 0x1F) << 11) |
-                                ((date.getMinutes() & 0x3F) << 5) |
-                                ((Math.floor(date.getSeconds() / 2)) & 0x1F);
-                const dosDate = (((Math.max(1980, date.getFullYear()) - 1980) & 0x7F) << 9) |
-                                (((date.getMonth() + 1) & 0x0F) << 5) |
-                                (date.getDate() & 0x1F);
-                return { dosTime, dosDate };
+            const centralDirOffset = offset;
+            let centralDirSize = 0;
+            for (let i = 0; i < centralDirectory.length; i++) {
+                streamParts.push(centralDirectory[i]);
+                centralDirSize += centralDirectory[i].length;
             }
 
-            function buildZipArchive(entries, onProgress) {
-                const encoder = new TextEncoder();
-                const streamParts = [];
-                const centralDirectory = [];
-                let offset = 0;
-                const total = entries.length;
+            const eocd = new Uint8Array(22);
+            const ev = new DataView(eocd.buffer);
+            ev.setUint32(0, 0x06054b50, true);
+            ev.setUint16(4, 0, true);
+            ev.setUint16(6, 0, true);
+            ev.setUint16(8, total, true);
+            ev.setUint16(10, total, true);
+            ev.setUint32(12, centralDirSize, true);
+            ev.setUint32(16, centralDirOffset, true);
+            ev.setUint16(20, 0, true);
+            streamParts.push(eocd);
 
-                for (let i = 0; i < total; i++) {
-                    const entry = entries[i];
-                    const data = entry.data instanceof Uint8Array ? entry.data : new Uint8Array(entry.data);
-                    const nameBytes = encoder.encode(entry.path);
-                    const crc = computeCrc32(data);
-                    const { dosTime, dosDate } = encodeDosDateTime(entry.timestamp);
-                    const size = data.length;
+            if (onProgress) onProgress(100);
+            return new Blob(streamParts, { type: 'application/zip' });
+        }
 
-                    const localHeader = new Uint8Array(30 + nameBytes.length);
-                    const lv = new DataView(localHeader.buffer);
-                    lv.setUint32(0, 0x04034b50, true);
-                    lv.setUint16(4, 20, true);
-                    lv.setUint16(6, 0x0800, true);
-                    lv.setUint16(8, 0, true);
-                    lv.setUint16(10, dosTime, true);
-                    lv.setUint16(12, dosDate, true);
-                    lv.setUint32(14, crc, true);
-                    lv.setUint32(18, size, true);
-                    lv.setUint32(22, size, true);
-                    lv.setUint16(26, nameBytes.length, true);
-                    lv.setUint16(28, 0, true);
-                    localHeader.set(nameBytes, 30);
-
-                    streamParts.push(localHeader);
-                    streamParts.push(data);
-
-                    const centralRecord = new Uint8Array(46 + nameBytes.length);
-                    const cv = new DataView(centralRecord.buffer);
-                    cv.setUint32(0, 0x02014b50, true);
-                    cv.setUint16(4, 20, true);
-                    cv.setUint16(6, 20, true);
-                    cv.setUint16(8, 0x0800, true);
-                    cv.setUint16(10, 0, true);
-                    cv.setUint16(12, dosTime, true);
-                    cv.setUint16(14, dosDate, true);
-                    cv.setUint32(16, crc, true);
-                    cv.setUint32(20, size, true);
-                    cv.setUint32(24, size, true);
-                    cv.setUint16(28, nameBytes.length, true);
-                    cv.setUint16(30, 0, true);
-                    cv.setUint16(32, 0, true);
-                    cv.setUint16(34, 0, true);
-                    cv.setUint16(36, 0, true);
-                    cv.setUint32(38, 0x20, true);
-                    cv.setUint32(42, offset, true);
-                    centralRecord.set(nameBytes, 46);
-
-                    centralDirectory.push(centralRecord);
-                    offset += localHeader.length + size;
-
-                    if (onProgress && (i % 10 === 0 || i === total - 1)) {
-                        onProgress(Math.round(((i + 1) / total) * 95));
+        function createZipWorkerSource() {
+            return [
+                makeCrcTable.toString(),
+                'const CRC_TABLE = makeCrcTable();',
+                computeCrc32.toString(),
+                encodeDosDateTime.toString(),
+                buildZipArchive.toString(),
+                `self.onmessage = function(e) {
+                    if (e.data && e.data.type === 'BUILD_ZIP') {
+                        try {
+                            const blob = buildZipArchive(e.data.entries, (percent) => {
+                                self.postMessage({ type: 'PROGRESS', percent });
+                            });
+                            self.postMessage({ type: 'DONE', blob });
+                        } catch (err) {
+                            self.postMessage({ type: 'ERROR', message: err.message || 'Worker ZIP hatası' });
+                        }
                     }
-                }
-
-                const centralDirOffset = offset;
-                let centralDirSize = 0;
-                for (let i = 0; i < centralDirectory.length; i++) {
-                    streamParts.push(centralDirectory[i]);
-                    centralDirSize += centralDirectory[i].length;
-                }
-
-                const eocd = new Uint8Array(22);
-                const ev = new DataView(eocd.buffer);
-                ev.setUint32(0, 0x06054b50, true);
-                ev.setUint16(4, 0, true);
-                ev.setUint16(6, 0, true);
-                ev.setUint16(8, total, true);
-                ev.setUint16(10, total, true);
-                ev.setUint32(12, centralDirSize, true);
-                ev.setUint32(16, centralDirOffset, true);
-                ev.setUint16(20, 0, true);
-                streamParts.push(eocd);
-
-                if (onProgress) onProgress(100);
-                return new Blob(streamParts, { type: 'application/zip' });
-            }
-
-            self.onmessage = function(e) {
-                if (e.data && e.data.type === 'BUILD_ZIP') {
-                    try {
-                        const blob = buildZipArchive(e.data.entries, (percent) => {
-                            self.postMessage({ type: 'PROGRESS', percent });
-                        });
-                        self.postMessage({ type: 'DONE', blob });
-                    } catch (err) {
-                        self.postMessage({ type: 'ERROR', message: err.message || 'Worker ZIP hatası' });
-                    }
-                }
-            };
-        `;
-
-        const fallbackZipFn = new Function(`
-            ${ZIP_WORKER_SOURCE.replace(/self\.onmessage[\s\S]*$/, '')}
-            return buildZipArchive;
-        `)();
+                };`
+            ].join('\n');
+        }
 
         function createZipWithWorker(entries, onProgress) {
             return new Promise((resolve, reject) => {
                 let worker = null;
                 let workerUrl = null;
+                let settled = false;
 
                 const cleanup = () => {
                     if (worker) {
@@ -1409,47 +1655,57 @@
                     }
                 };
 
+                const runFallback = () => {
+                    const badge = document.getElementById('zipEngineBadge');
+                    if (badge) badge.textContent = 'Akış Tabanlı PKZIP Motoru (Yerel Yedek Mod)';
+                    try {
+                        const blob = buildZipArchive(entries, onProgress);
+                        resolve(blob);
+                    } catch (fallbackErr) {
+                        reject(fallbackErr);
+                    }
+                };
+
+                if (typeof Worker !== 'function') {
+                    runFallback();
+                    return;
+                }
+
                 try {
-                    const workerBlob = new Blob([ZIP_WORKER_SOURCE], { type: 'application/javascript' });
+                    const workerBlob = new Blob([createZipWorkerSource()], { type: 'application/javascript' });
                     workerUrl = URL.createObjectURL(workerBlob);
                     worker = new Worker(workerUrl);
 
                     worker.onmessage = (event) => {
+                        if (settled) return;
                         const msg = event.data;
                         if (msg.type === 'PROGRESS' && onProgress) {
                             onProgress(msg.percent);
                         } else if (msg.type === 'DONE') {
+                            settled = true;
                             cleanup();
                             resolve(msg.blob);
                         } else if (msg.type === 'ERROR') {
+                            settled = true;
                             cleanup();
                             reject(new Error(msg.message));
                         }
                     };
 
                     worker.onerror = () => {
+                        if (settled) return;
+                        settled = true;
                         cleanup();
-                        const badge = document.getElementById('zipEngineBadge');
-                        if (badge) badge.textContent = 'Akış Tabanlı PKZIP Motoru (Yerel Yedek Mod)';
-                        try {
-                            const blob = fallbackZipFn(entries, onProgress);
-                            resolve(blob);
-                        } catch (fallbackErr) {
-                            reject(fallbackErr);
-                        }
+                        runFallback();
                     };
 
-                    const transferableBuffers = entries.map(item => item.data.buffer);
-                    worker.postMessage({ type: 'BUILD_ZIP', entries }, transferableBuffers);
+                    // Kopya ile gönderim: worker.onerror durumunda entries dizisindeki buffer'lar bozulmaz (detached olmaz)
+                    worker.postMessage({ type: 'BUILD_ZIP', entries });
                 } catch (err) {
                     cleanup();
-                    const badge = document.getElementById('zipEngineBadge');
-                    if (badge) badge.textContent = 'Akış Tabanlı PKZIP Motoru (Yerel Yedek Mod)';
-                    try {
-                        const blob = fallbackZipFn(entries, onProgress);
-                        resolve(blob);
-                    } catch (fallbackErr) {
-                        reject(fallbackErr);
+                    if (!settled) {
+                        settled = true;
+                        runFallback();
                     }
                 }
             });
@@ -1457,9 +1713,11 @@
 
         /**
          * ============================================================================
-         * 2. UYGULAMA DURUMU, PAYLAŞIMLI TUVAL VE DOM REFERANSLARI
+         * 2. YARDIMCI FONKSİYONLAR VE UYGULAMA DURUMU
          * ============================================================================
          */
+        const PREFS_STORAGE_KEY = 'eokul_photo_prefs_v1';
+
         const DIMENSION_PRESETS = {
             eokul_std: { width: 133, height: 171 },
             eokul_2x: { width: 266, height: 342 },
@@ -1472,10 +1730,32 @@
         let autoReprocessTimer = null;
         let activeBatchToken = 0;
         let isExportingZip = false;
+        let currentFilterMode = 'all';
 
-        // Yüksek verimlilik için tek paylaşımlı Canvas havuzu (GC yükünü ortadan kaldırır)
+        // Paylaşımlı Canvas havuzu (sıralı kuyruk ile korunur)
         const sharedCanvas = document.createElement('canvas');
         const sharedCtx = sharedCanvas.getContext('2d', { alpha: false });
+        let renderQueueChain = Promise.resolve();
+        const queuedItemPromises = new Map();
+
+        function parseIntSafe(val, fallback) {
+            const parsed = parseInt(val, 10);
+            return Number.isNaN(parsed) ? fallback : parsed;
+        }
+
+        function parseFloatSafe(val, fallback) {
+            const parsed = parseFloat(val);
+            return Number.isFinite(parsed) ? parsed : fallback;
+        }
+
+        function escapeHtml(str) {
+            return String(str ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
 
         const dropZone = document.getElementById('dropZone');
         const fileInput = document.getElementById('fileInput');
@@ -1495,6 +1775,10 @@
         const customMinKBInput = document.getElementById('customMinKB');
         const customMaxKBInput = document.getElementById('customMaxKB');
 
+        const enablePrefixCheckbox = document.getElementById('enablePrefixCheckbox');
+        const customPrefixInput = document.getElementById('customPrefixInput');
+        const dropPrefixHint = document.getElementById('dropPrefixHint');
+
         const globalOffsetYInput = document.getElementById('globalOffsetY');
         const globalOffsetYLabel = document.getElementById('globalOffsetYLabel');
         const globalZoomInput = document.getElementById('globalZoom');
@@ -1505,6 +1789,18 @@
         const bulkFolderInput = document.getElementById('bulkFolderInput');
         const applyBulkFolderBtn = document.getElementById('applyBulkFolderBtn');
         const resetAllSettingsBtn = document.getElementById('resetAllSettingsBtn');
+
+        const gallerySearchInput = document.getElementById('gallerySearchInput');
+        const filterAllBtn = document.getElementById('filterAllBtn');
+        const filterWarnBtn = document.getElementById('filterWarnBtn');
+        const warnCountBadge = document.getElementById('warnCountBadge');
+        const emptyFilterState = document.getElementById('emptyFilterState');
+        const clearFiltersBtn = document.getElementById('clearFiltersBtn');
+
+        const themeToggleBtn = document.getElementById('themeToggleBtn');
+        const themeIconSun = document.getElementById('themeIconSun');
+        const themeIconMoon = document.getElementById('themeIconMoon');
+        const metaThemeColor = document.getElementById('metaThemeColor');
 
         const headerPhotoCount = document.getElementById('headerPhotoCount');
         const headerTotalSize = document.getElementById('headerTotalSize');
@@ -1522,14 +1818,123 @@
         const previewGrid = document.getElementById('previewGrid');
         const emptyGuide = document.getElementById('emptyGuide');
 
+        function getPrefixSettings() {
+            const enabled = enablePrefixCheckbox.checked;
+            const rawPrefix = (customPrefixInput.value || '').trim().replace(/[\\/:*?"<>|]/g, '_');
+            return { enabled, prefix: rawPrefix };
+        }
+
+        function updateDropPrefixHint() {
+            const { enabled, prefix } = getPrefixSettings();
+            if (enabled && prefix) {
+                dropPrefixHint.innerHTML = `Dosya adlarının başına otomatik <code>${escapeHtml(prefix)}</code> ön eki eklenir (örn. <code>1045.png</code> &rarr; <code>${escapeHtml(prefix)}1045.jpg</code>).`;
+            } else {
+                dropPrefixHint.innerHTML = `Fotoğraflar orijinal dosya adıyla <code>.jpg</code> olarak hazırlanır (örn. <code>1045.png</code> &rarr; <code>1045.jpg</code>).`;
+            }
+        }
+
+        function savePrefs() {
+            try {
+                const prefs = {
+                    theme: document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light',
+                    dimensionPreset: dimensionPreset.value,
+                    customWidth: customWidthInput.value,
+                    customHeight: customHeightInput.value,
+                    sizeMode: sizeMode.value,
+                    customMinKB: customMinKBInput.value,
+                    customMaxKB: customMaxKBInput.value,
+                    globalOffsetY: globalOffsetYInput.value,
+                    globalZoom: globalZoomInput.value,
+                    enablePrefix: enablePrefixCheckbox.checked,
+                    customPrefix: customPrefixInput.value,
+                    toggleFaceGuide: toggleFaceGuideCheckbox.checked,
+                    preserveFolders: preserveFoldersCheckbox.checked
+                };
+                localStorage.setItem(PREFS_STORAGE_KEY, JSON.stringify(prefs));
+            } catch (e) {
+                /* localStorage devre dışı olabilir */
+            }
+        }
+
+        function applyTheme(theme) {
+            const isDark = theme === 'dark';
+            if (isDark) {
+                document.documentElement.setAttribute('data-theme', 'dark');
+                themeIconSun.classList.remove('hidden');
+                themeIconMoon.classList.add('hidden');
+                if (metaThemeColor) metaThemeColor.setAttribute('content', '#0f172a');
+            } else {
+                document.documentElement.removeAttribute('data-theme');
+                themeIconSun.classList.add('hidden');
+                themeIconMoon.classList.remove('hidden');
+                if (metaThemeColor) metaThemeColor.setAttribute('content', '#0b3b8c');
+            }
+        }
+
+        function loadPrefs() {
+            const initialTheme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+            applyTheme(initialTheme);
+
+            try {
+                const raw = localStorage.getItem(PREFS_STORAGE_KEY);
+                if (!raw) return;
+                const prefs = JSON.parse(raw);
+
+                if (prefs.theme === 'dark' || prefs.theme === 'light') {
+                    applyTheme(prefs.theme);
+                }
+                if (prefs.dimensionPreset && (prefs.dimensionPreset === 'custom' || DIMENSION_PRESETS[prefs.dimensionPreset])) {
+                    dimensionPreset.value = prefs.dimensionPreset;
+                    if (prefs.dimensionPreset === 'custom') {
+                        customDimensionBox.classList.remove('hidden');
+                    }
+                }
+                if (prefs.customWidth) customWidthInput.value = prefs.customWidth;
+                if (prefs.customHeight) customHeightInput.value = prefs.customHeight;
+
+                if (prefs.sizeMode && ['eokul_15_150', 'under_20', 'custom_kb'].includes(prefs.sizeMode)) {
+                    sizeMode.value = prefs.sizeMode;
+                    if (prefs.sizeMode === 'custom_kb') {
+                        customSizeBox.classList.remove('hidden');
+                    }
+                }
+                if (prefs.customMinKB !== undefined) customMinKBInput.value = prefs.customMinKB;
+                if (prefs.customMaxKB !== undefined) customMaxKBInput.value = prefs.customMaxKB;
+
+                if (prefs.globalOffsetY !== undefined) {
+                    globalOffsetYInput.value = prefs.globalOffsetY;
+                    globalOffsetYLabel.textContent = prefs.globalOffsetY;
+                }
+                if (prefs.globalZoom !== undefined) {
+                    globalZoomInput.value = prefs.globalZoom;
+                    globalZoomLabel.textContent = `${parseFloatSafe(prefs.globalZoom, 1.0).toFixed(1)}x`;
+                }
+                if (typeof prefs.enablePrefix === 'boolean') {
+                    enablePrefixCheckbox.checked = prefs.enablePrefix;
+                    customPrefixInput.disabled = !prefs.enablePrefix;
+                }
+                if (typeof prefs.customPrefix === 'string') {
+                    customPrefixInput.value = prefs.customPrefix;
+                }
+                if (typeof prefs.toggleFaceGuide === 'boolean') {
+                    toggleFaceGuideCheckbox.checked = prefs.toggleFaceGuide;
+                }
+                if (typeof prefs.preserveFolders === 'boolean') {
+                    preserveFoldersCheckbox.checked = prefs.preserveFolders;
+                }
+            } catch (e) {
+                /* Yoksay */
+            }
+        }
+
         function getTargetSpecs(syncCustomInputs = false) {
             let width = 133;
             let height = 171;
 
             const presetKey = dimensionPreset.value;
             if (presetKey === 'custom') {
-                width = Math.max(30, Math.min(4000, parseInt(customWidthInput.value, 10) || 133));
-                height = Math.max(30, Math.min(4000, parseInt(customHeightInput.value, 10) || 171));
+                width = Math.max(30, Math.min(4000, parseIntSafe(customWidthInput.value, 133)));
+                height = Math.max(30, Math.min(4000, parseIntSafe(customHeightInput.value, 171)));
                 if (syncCustomInputs) {
                     customWidthInput.value = width;
                     customHeightInput.value = height;
@@ -1609,7 +2014,7 @@
 
         /**
          * ============================================================================
-         * 3. KONTROL PANELİ, OTOMATİK YENİDEN İŞLEME VE ARAÇ ÇUBUĞU OLAYLARI
+         * 3. KONTROL PANELİ, OTOMATİK YENİDEN İŞLEME VE FİLTRE OLAYLARI
          * ============================================================================
          */
         function triggerAutoReprocess(resetCrop = false, delayMs = 150) {
@@ -1619,6 +2024,14 @@
                 reprocessExistingPhotos({ resetCrop });
             }, delayMs);
         }
+
+        themeToggleBtn.addEventListener('click', () => {
+            const isCurrentlyDark = document.documentElement.getAttribute('data-theme') === 'dark';
+            applyTheme(isCurrentlyDark ? 'light' : 'dark');
+            savePrefs();
+        });
+
+        preserveFoldersCheckbox.addEventListener('change', savePrefs);
 
         dimensionPreset.addEventListener('change', () => {
             if (dimensionPreset.value === 'custom') {
@@ -1630,16 +2043,19 @@
                 customHeightInput.value = p.height;
             }
             updateSpecBadge();
+            savePrefs();
             triggerAutoReprocess(false, 50);
         });
 
         customWidthInput.addEventListener('input', () => {
             updateSpecBadge();
+            savePrefs();
             triggerAutoReprocess(false, 350);
         });
 
         customHeightInput.addEventListener('input', () => {
             updateSpecBadge();
+            savePrefs();
             triggerAutoReprocess(false, 350);
         });
 
@@ -1649,25 +2065,62 @@
             } else {
                 customSizeBox.classList.add('hidden');
             }
+            savePrefs();
             triggerAutoReprocess(false, 50);
         });
 
         customMinKBInput.addEventListener('change', () => {
             getTargetSpecs(true);
+            savePrefs();
             triggerAutoReprocess(false, 50);
         });
 
         customMaxKBInput.addEventListener('change', () => {
             getTargetSpecs(true);
+            savePrefs();
             triggerAutoReprocess(false, 50);
         });
 
         globalOffsetYInput.addEventListener('input', (e) => {
             globalOffsetYLabel.textContent = e.target.value;
+            savePrefs();
         });
 
         globalZoomInput.addEventListener('input', (e) => {
-            globalZoomLabel.textContent = `${parseFloat(e.target.value).toFixed(1)}x`;
+            globalZoomLabel.textContent = `${parseFloatSafe(e.target.value, 1.0).toFixed(1)}x`;
+            savePrefs();
+        });
+
+        function applyPrefixChangeToAllItems() {
+            const usedKeys = new Set();
+            photoItems.forEach(item => {
+                const base = enforceOutputPrefix(item.outputName);
+                const scope = item.folderPath ? `${item.folderPath.toLowerCase()}/` : '';
+                let candidate = `${base}.jpg`;
+                let counter = 1;
+                while (usedKeys.has(`${scope}${candidate.toLowerCase()}`)) {
+                    candidate = `${base}_${counter}.jpg`;
+                    counter++;
+                }
+                usedKeys.add(`${scope}${candidate.toLowerCase()}`);
+                item.outputName = candidate;
+                const nameEl = document.getElementById(`name-input-${item.id}`);
+                if (nameEl) nameEl.value = candidate.replace(/\.jpg$/i, '');
+            });
+            applyGalleryFilters();
+        }
+
+        enablePrefixCheckbox.addEventListener('change', () => {
+            customPrefixInput.disabled = !enablePrefixCheckbox.checked;
+            updateDropPrefixHint();
+            savePrefs();
+            if (photoItems.length > 0) applyPrefixChangeToAllItems();
+        });
+
+        customPrefixInput.addEventListener('change', () => {
+            updateDropPrefixHint();
+            savePrefs();
+            if (photoItems.length > 0) applyPrefixChangeToAllItems();
         });
 
         toggleFaceGuideCheckbox.addEventListener('change', () => {
@@ -1675,6 +2128,57 @@
             document.querySelectorAll('.face-guide-overlay').forEach(el => {
                 el.style.display = show ? 'block' : 'none';
             });
+            savePrefs();
+        });
+
+        function applyGalleryFilters() {
+            const query = (gallerySearchInput.value || '').trim().toLowerCase();
+            let visibleCount = 0;
+
+            photoItems.forEach(item => {
+                const card = document.getElementById(`card-${item.id}`);
+                if (!card) return;
+
+                const matchesFilter = currentFilterMode === 'all' || !item.isCompliant;
+                const matchesSearch = !query ||
+                    item.outputName.toLowerCase().includes(query) ||
+                    item.originalName.toLowerCase().includes(query) ||
+                    (item.folderPath || '').toLowerCase().includes(query);
+
+                const show = matchesFilter && matchesSearch;
+                card.classList.toggle('hidden', !show);
+                if (show) visibleCount++;
+            });
+
+            if (photoItems.length > 0 && visibleCount === 0) {
+                emptyFilterState.classList.remove('hidden');
+            } else {
+                emptyFilterState.classList.add('hidden');
+            }
+        }
+
+        gallerySearchInput.addEventListener('input', applyGalleryFilters);
+
+        filterAllBtn.addEventListener('click', () => {
+            currentFilterMode = 'all';
+            filterAllBtn.classList.add('active');
+            filterWarnBtn.classList.remove('active');
+            applyGalleryFilters();
+        });
+
+        filterWarnBtn.addEventListener('click', () => {
+            currentFilterMode = 'warn';
+            filterWarnBtn.classList.add('active');
+            filterAllBtn.classList.remove('active');
+            applyGalleryFilters();
+        });
+
+        clearFiltersBtn.addEventListener('click', () => {
+            gallerySearchInput.value = '';
+            currentFilterMode = 'all';
+            filterAllBtn.classList.add('active');
+            filterWarnBtn.classList.remove('active');
+            applyGalleryFilters();
         });
 
         applyBulkFolderBtn.addEventListener('click', () => {
@@ -1687,7 +2191,7 @@
                 const folderEl = document.getElementById(`folder-input-${item.id}`);
                 if (folderEl) folderEl.value = cleanFolder;
 
-                const basePrefixed = enforceEOkulPrefix(item.outputName);
+                const basePrefixed = enforceOutputPrefix(item.outputName);
                 const scope = cleanFolder ? `${cleanFolder.toLowerCase()}/` : '';
                 let candidate = `${basePrefixed}.jpg`;
                 let counter = 1;
@@ -1704,6 +2208,7 @@
                 }
             });
 
+            applyGalleryFilters();
             showBanner(
                 cleanFolder
                     ? `Tüm fotoğraflar "${cleanFolder}" sınıf klasörüne atandı (çakışan isimler otomatik numaralandırıldı).`
@@ -1730,10 +2235,18 @@
             globalZoomInput.value = 1.0;
             globalZoomLabel.textContent = '1.0x';
 
+            enablePrefixCheckbox.checked = true;
+            customPrefixInput.disabled = false;
+            customPrefixInput.value = 'e-Okul_';
+            updateDropPrefixHint();
+
+            savePrefs();
+
             if (photoItems.length > 0) {
+                applyPrefixChangeToAllItems();
                 await reprocessExistingPhotos({ resetCrop: true });
             } else {
-                showBanner('Tüm ölçü, KB ve kadraj ayarları e-Okul varsayılanlarına sıfırlandı.', 'info');
+                showBanner('Tüm ölçü, KB, ön ek ve kadraj ayarları e-Okul varsayılanlarına sıfırlandı.', 'info');
             }
         });
 
@@ -1745,7 +2258,6 @@
             if (!isExportingZip) fileInput.click();
         });
 
-        // Klasör özyinelemeli okuma yardımcısı (File System Access API için)
         async function collectRecordsFromDirectoryHandle(dirHandle, currentPath = '') {
             const records = [];
             for await (const [name, handle] of dirHandle.entries()) {
@@ -1770,7 +2282,6 @@
             e.stopPropagation();
             if (isExportingZip) return;
 
-            // Modern Tarayıcılarda Gerçek Klasör Seçim Penceresi (showDirectoryPicker)
             if (typeof window.showDirectoryPicker === 'function') {
                 try {
                     const rootDirHandle = await window.showDirectoryPicker({ mode: 'read' });
@@ -1800,6 +2311,13 @@
 
         dropZone.addEventListener('click', () => {
             if (!isExportingZip) fileInput.click();
+        });
+
+        dropZone.addEventListener('keydown', (e) => {
+            if ((e.key === 'Enter' || e.key === ' ') && e.target === dropZone) {
+                e.preventDefault();
+                if (!isExportingZip) fileInput.click();
+            }
         });
 
         window.addEventListener('dragover', (e) => e.preventDefault(), false);
@@ -1871,8 +2389,8 @@
         async function reprocessExistingPhotos({ resetCrop = false } = {}) {
             if (photoItems.length === 0) return;
             const batchToken = ++activeBatchToken;
-            const defaultOffsetY = parseInt(globalOffsetYInput.value, 10) || -22;
-            const defaultZoom = parseFloat(globalZoomInput.value) || 1.0;
+            const defaultOffsetY = parseIntSafe(globalOffsetYInput.value, -22);
+            const defaultZoom = parseFloatSafe(globalZoomInput.value, 1.0);
             const specs = getTargetSpecs(true);
             updateSpecBadge();
 
@@ -1885,8 +2403,9 @@
                     photoItems[i].offsetX = 0;
                     photoItems[i].offsetY = defaultOffsetY;
                     photoItems[i].zoom = defaultZoom;
+                    photoItems[i].rotation = 0;
                 }
-                await processSinglePhoto(photoItems[i]);
+                await enqueuePhotoProcess(photoItems[i]);
                 if (batchToken !== activeBatchToken) return;
                 if (!photoItems[i].isCompliant) nonCompliantCount++;
                 updateCardUI(photoItems[i]);
@@ -1896,6 +2415,7 @@
             if (batchToken === activeBatchToken) {
                 hideProgress();
                 updateStats();
+                applyGalleryFilters();
                 if (nonCompliantCount > 0) {
                     showBanner(
                         `Fotoğraflar güncellendi; ancak ${nonCompliantCount} adet görsel seçilen KB aralığı (${specs.modeLabel}) sınırları dışında kaldı.`,
@@ -1912,6 +2432,7 @@
         clearAllBtn.addEventListener('click', () => {
             if (isExportingZip) return;
             activeBatchToken++;
+            queuedItemPromises.clear();
             photoItems.forEach(item => {
                 if (item.previewUrl) URL.revokeObjectURL(item.previewUrl);
                 if (item.imgSource && typeof item.imgSource.close === 'function') {
@@ -1929,17 +2450,22 @@
 
         /**
          * ============================================================================
-         * 4. OTOMATİK "e-Okul_" ÖN EKİ, SINIF KLASÖRÜ TARAMA VE DOSYA YÜKLEME
+         * 4. OTOMATİK ÖN EK, SINIF KLASÖRÜ TARAMA VE DOSYA YÜKLEME
          * ============================================================================
          */
-        function enforceEOkulPrefix(rawBaseName) {
+        function enforceOutputPrefix(rawBaseName) {
             let cleaned = (rawBaseName || '').trim().replace(/[\\/:*?"<>|]/g, '_');
             while (/\.(jpe?g|png|webp|bmp|gif)$/i.test(cleaned)) {
                 cleaned = cleaned.replace(/\.(jpe?g|png|webp|bmp|gif)$/i, '');
             }
+            const { enabled, prefix } = getPrefixSettings();
+            if (prefix) {
+                const escapedPrefix = prefix.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+                cleaned = cleaned.replace(new RegExp(`^${escapedPrefix}`, 'i'), '');
+            }
             cleaned = cleaned.replace(/^e-?okul[_\-\s]*/i, '');
             if (!cleaned) cleaned = 'fotograf';
-            return `e-Okul_${cleaned}`;
+            return (enabled && prefix) ? `${prefix}${cleaned}` : cleaned;
         }
 
         function sanitizeFolderPath(rawFolder) {
@@ -1954,7 +2480,7 @@
         function buildUniqueOutputName(originalName, existingKeysSet, folderPath) {
             const lastDotIndex = originalName.lastIndexOf('.');
             const rawBaseName = lastDotIndex !== -1 ? originalName.substring(0, lastDotIndex) : originalName;
-            const prefixedBase = enforceEOkulPrefix(rawBaseName);
+            const prefixedBase = enforceOutputPrefix(rawBaseName);
 
             const prefixScope = folderPath ? `${folderPath.toLowerCase()}/` : '';
             let candidate = `${prefixedBase}.jpg`;
@@ -1971,7 +2497,6 @@
             const records = [];
             const itemsArray = Array.from(dataTransferItems);
 
-            // 1. Öncelik: Modern File System Access API (getAsFileSystemHandle)
             const supportsHandle = itemsArray.some(it => typeof it.getAsFileSystemHandle === 'function');
             if (supportsHandle) {
                 try {
@@ -2018,7 +2543,6 @@
                 }
             }
 
-            // 2. Yedek: Klasik webkitGetAsEntry API (Düzeltilmiş özyinelemeli okuma)
             const entries = [];
             for (const item of itemsArray) {
                 try {
@@ -2113,8 +2637,8 @@
             const existingKeys = new Set(
                 photoItems.map(item => `${item.folderPath ? item.folderPath.toLowerCase() + '/' : ''}${item.outputName.toLowerCase()}`)
             );
-            const defaultOffsetY = parseInt(globalOffsetYInput.value, 10) || -22;
-            const defaultZoom = parseFloat(globalZoomInput.value) || 1.0;
+            const defaultOffsetY = parseIntSafe(globalOffsetYInput.value, -22);
+            const defaultZoom = parseFloatSafe(globalZoomInput.value, 1.0);
             const specs = getTargetSpecs(true);
 
             showProgress(`${imageRecords.length} fotoğraf işleniyor...`, 0);
@@ -2141,6 +2665,7 @@
                         offsetX: 0,
                         offsetY: defaultOffsetY,
                         zoom: defaultZoom,
+                        rotation: 0,
                         blob: null,
                         sizeKB: '0.0',
                         width: specs.width,
@@ -2149,7 +2674,7 @@
                         previewUrl: null
                     };
 
-                    await processSinglePhoto(item);
+                    await enqueuePhotoProcess(item);
                     if (!item.isCompliant) nonCompliantCount++;
                     photoItems.push(item);
                     fragment.appendChild(createCardElement(item));
@@ -2175,13 +2700,14 @@
             const warnSummary = nonCompliantCount > 0
                 ? ` — Uyarı: ${nonCompliantCount} fotoğraf hedef KB aralığı dışında.`
                 : '';
+            const { enabled, prefix } = getPrefixSettings();
+            const prefixMsg = (enabled && prefix) ? `"${prefix}" ön ekiyle ` : '';
             showBanner(
-                `${count} adet fotoğraf "e-Okul_" ön ekiyle ${specs.width}×${specs.height} px (${specs.modeLabel}) olarak hazırlandı${folderSummary}${warnSummary}`,
+                `${count} adet fotoğraf ${prefixMsg}${specs.width}×${specs.height} px (${specs.modeLabel}) olarak hazırlandı${folderSummary}${warnSummary}`,
                 nonCompliantCount > 0 ? 'warning' : 'success'
             );
         }
 
-        // Donanım hızlandırmalı ve düşük RAM tüketimli görüntü yükleyici
         async function loadImageOptimized(file) {
             if (typeof createImageBitmap === 'function') {
                 try {
@@ -2207,9 +2733,23 @@
 
         /**
          * ============================================================================
-         * 5. GÖRÜNTÜ İŞLEME (PAYLAŞIMLI CANVAS + AKILLI KB İKİLİ ARAMA & COM DOLGU)
+         * 5. GÖRÜNTÜ İŞLEME (SIRALI CANVAS KUYRUĞU + DÖNDÜRME + AKILLI KB OPTİMİZASYONU)
          * ============================================================================
          */
+        function enqueuePhotoProcess(item) {
+            if (queuedItemPromises.has(item.id)) {
+                return queuedItemPromises.get(item.id);
+            }
+            const job = renderQueueChain.then(async () => {
+                queuedItemPromises.delete(item.id);
+                if (!item.imgSource) return;
+                await processSinglePhoto(item);
+            });
+            queuedItemPromises.set(item.id, job);
+            renderQueueChain = job.catch(() => {});
+            return job;
+        }
+
         async function processSinglePhoto(item) {
             const specs = getTargetSpecs();
             const targetW = specs.width;
@@ -2225,34 +2765,73 @@
             sharedCtx.fillRect(0, 0, targetW, targetH);
 
             const img = item.imgSource;
+            const rot = ((item.rotation || 0) % 360 + 360) % 360;
+            const isQuarterTurn = rot === 90 || rot === 270;
+            const effW = isQuarterTurn ? img.height : img.width;
+            const effH = isQuarterTurn ? img.width : img.height;
+
             const targetRatio = targetW / targetH;
-            const sourceRatio = img.width / img.height;
+            const sourceRatio = effW / effH;
 
             let cropWidth, cropHeight;
             if (sourceRatio > targetRatio) {
-                cropHeight = img.height / item.zoom;
+                cropHeight = effH / item.zoom;
                 cropWidth = cropHeight * targetRatio;
             } else {
-                cropWidth = img.width / item.zoom;
+                cropWidth = effW / item.zoom;
                 cropHeight = cropWidth / targetRatio;
             }
 
-            const maxHorizontalShift = Math.max(0, img.width - cropWidth);
+            const maxHorizontalShift = Math.max(0, effW - cropWidth);
             const normalizedOffsetX = (item.offsetX + 50) / 100;
             let cropX = maxHorizontalShift * normalizedOffsetX;
 
-            const maxVerticalShift = Math.max(0, img.height - cropHeight);
+            const maxVerticalShift = Math.max(0, effH - cropHeight);
             const normalizedOffsetY = (item.offsetY + 50) / 100;
             let cropY = maxVerticalShift * normalizedOffsetY;
 
-            cropX = Math.max(0, Math.min(img.width - cropWidth, cropX));
-            cropY = Math.max(0, Math.min(img.height - cropHeight, cropY));
+            cropX = Math.max(0, Math.min(effW - cropWidth, cropX));
+            cropY = Math.max(0, Math.min(effH - cropHeight, cropY));
 
-            sharedCtx.drawImage(
-                img,
-                cropX, cropY, cropWidth, cropHeight,
-                0, 0, targetW, targetH
-            );
+            if (rot === 0) {
+                sharedCtx.drawImage(
+                    img,
+                    cropX, cropY, cropWidth, cropHeight,
+                    0, 0, targetW, targetH
+                );
+            } else {
+                sharedCtx.save();
+                sharedCtx.translate(targetW / 2, targetH / 2);
+                if (rot === 90) {
+                    sharedCtx.rotate(Math.PI / 2);
+                    const sx = cropY;
+                    const sy = Math.max(0, img.height - (cropX + cropWidth));
+                    sharedCtx.drawImage(
+                        img,
+                        sx, sy, cropHeight, cropWidth,
+                        -targetH / 2, -targetW / 2, targetH, targetW
+                    );
+                } else if (rot === 180) {
+                    sharedCtx.rotate(Math.PI);
+                    const sx = Math.max(0, img.width - (cropX + cropWidth));
+                    const sy = Math.max(0, img.height - (cropY + cropHeight));
+                    sharedCtx.drawImage(
+                        img,
+                        sx, sy, cropWidth, cropHeight,
+                        -targetW / 2, -targetH / 2, targetW, targetH
+                    );
+                } else if (rot === 270) {
+                    sharedCtx.rotate(-Math.PI / 2);
+                    const sx = Math.max(0, img.width - (cropY + cropHeight));
+                    const sy = cropX;
+                    sharedCtx.drawImage(
+                        img,
+                        sx, sy, cropHeight, cropWidth,
+                        -targetH / 2, -targetW / 2, targetH, targetW
+                    );
+                }
+                sharedCtx.restore();
+            }
 
             const blob = await optimizeJpegSize(sharedCanvas, specs);
 
@@ -2301,7 +2880,10 @@
                     bestBlob = maxQualBlob;
                 }
                 if (bestBlob.size < specs.minBytes) {
-                    const targetPaddedBytes = Math.min(specs.maxBytes - 512, Math.max(16 * 1024, specs.minBytes + 1536));
+                    const targetPaddedBytes = Math.min(
+                        Math.max(specs.minBytes, specs.maxBytes - 512),
+                        Math.max(specs.minBytes + 1536, Math.min(16 * 1024, specs.maxBytes))
+                    );
                     bestBlob = await padJpegWithComSegment(bestBlob, targetPaddedBytes);
                 }
             }
@@ -2320,29 +2902,39 @@
             const originalBytes = new Uint8Array(buffer);
             if (originalBytes.length >= targetBytes) return blob;
 
-            const needed = targetBytes - originalBytes.length;
-            const padDataLength = Math.min(needed, 65000);
-            const segmentLength = padDataLength + 2;
-
-            const commentSegment = new Uint8Array(4 + padDataLength);
-            commentSegment[0] = 0xFF;
-            commentSegment[1] = 0xFE;
-            commentSegment[2] = (segmentLength >> 8) & 0xFF;
-            commentSegment[3] = segmentLength & 0xFF;
-            commentSegment.fill(0x20, 4);
-
             const hasEOI = originalBytes.length >= 2 &&
                            originalBytes[originalBytes.length - 2] === 0xFF &&
                            originalBytes[originalBytes.length - 1] === 0xD9;
 
-            const finalBytes = new Uint8Array(originalBytes.length + commentSegment.length);
+            const bodyLen = hasEOI ? originalBytes.length - 2 : originalBytes.length;
+            let remaining = targetBytes - originalBytes.length;
+            const segments = [];
+
+            while (remaining > 4) {
+                const padDataLength = Math.min(remaining - 4, 65531);
+                const segmentLength = padDataLength + 2;
+                const commentSegment = new Uint8Array(4 + padDataLength);
+                commentSegment[0] = 0xFF;
+                commentSegment[1] = 0xFE;
+                commentSegment[2] = (segmentLength >> 8) & 0xFF;
+                commentSegment[3] = segmentLength & 0xFF;
+                commentSegment.fill(0x20, 4);
+                segments.push(commentSegment);
+                remaining -= commentSegment.length;
+            }
+
+            const totalSegBytes = segments.reduce((sum, seg) => sum + seg.length, 0);
+            const finalBytes = new Uint8Array(originalBytes.length + totalSegBytes);
+            finalBytes.set(originalBytes.subarray(0, bodyLen), 0);
+
+            let writeOffset = bodyLen;
+            for (const seg of segments) {
+                finalBytes.set(seg, writeOffset);
+                writeOffset += seg.length;
+            }
+
             if (hasEOI) {
-                finalBytes.set(originalBytes.subarray(0, originalBytes.length - 2), 0);
-                finalBytes.set(commentSegment, originalBytes.length - 2);
-                finalBytes.set([0xFF, 0xD9], finalBytes.length - 2);
-            } else {
-                finalBytes.set(originalBytes, 0);
-                finalBytes.set(commentSegment, originalBytes.length);
+                finalBytes.set([0xFF, 0xD9], writeOffset);
             }
 
             return new Blob([finalBytes], { type: 'image/jpeg' });
@@ -2350,7 +2942,7 @@
 
         /**
          * ============================================================================
-         * 6. KART OLUŞTURMA, EVENT DELEGATION VE DİNAMİK ORANLI YÜZ REHBERİ
+         * 6. KART OLUŞTURMA, EVENT DELEGATION, SÜRÜKLE-KONUMLANDIR VE DÖNDÜRME
          * ============================================================================
          */
         function buildDynamicFaceGuideInner(w, h) {
@@ -2390,18 +2982,20 @@
                                 <input id="folder-input-${item.id}" type="text"
                                     data-action="rename-folder"
                                     value="${escapeHtml(item.folderPath)}"
-                                    placeholder="Sınıf">
+                                    placeholder="Sınıf"
+                                    aria-label="Sınıf klasör adı">
                             </span>
                         </div>
                         <div class="filename-editor">
                             <input id="name-input-${item.id}" type="text" class="filename-input"
                                 data-action="rename-item"
                                 value="${escapeHtml(baseOutputName)}"
-                                title="Dosya adını düzenleyin (e-Okul_ ön eki otomatik korunur)">
+                                title="Çıkış dosya adını düzenleyin"
+                                aria-label="Çıkış dosya adı">
                             <span class="filename-ext">.jpg</span>
                         </div>
                     </div>
-                    <button type="button" class="icon-btn-delete" data-action="remove-photo" title="Fotoğrafı Kaldır">
+                    <button type="button" class="icon-btn-delete" data-action="remove-photo" title="Fotoğrafı Kaldır" aria-label="Fotoğrafı kaldır">
                         <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="pointer-events: none;">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
                         </svg>
@@ -2409,16 +3003,32 @@
                 </div>
 
                 <div class="preview-stage">
-                    <div class="preview-wrapper">
+                    <div class="preview-wrapper" data-action="pan-stage" title="Kadrajı kaydırmak için sürükleyin, yakınlaştırmak için fare tekerleğini kullanın">
                         <img id="img-${item.id}" class="preview-img" src="${item.previewUrl}" alt="${escapeHtml(item.outputName)}"
                              style="aspect-ratio: ${item.width} / ${item.height};">
                         <svg id="guide-${item.id}" viewBox="0 0 ${item.width} ${item.height}" style="display: ${showGuide ? 'block' : 'none'};" class="face-guide-overlay">
                             ${buildDynamicFaceGuideInner(item.width, item.height)}
                         </svg>
                     </div>
-                    <span id="badge-${item.id}" class="compliance-pill ${item.isCompliant ? 'pill-ok' : 'pill-warn'}">
-                        ${item.isCompliant ? '● Hedefe Uygun' : '● Boyut Uyarısı'}
-                    </span>
+                    <div class="stage-meta-row">
+                        <span id="badge-${item.id}" class="compliance-pill ${item.isCompliant ? 'pill-ok' : 'pill-warn'}">
+                            ${item.isCompliant ? '● Hedefe Uygun' : '● Boyut Uyarısı'}
+                        </span>
+                        <div class="rotate-btn-group">
+                            <button type="button" class="mini-icon-btn" data-action="rotate-left" title="Sola 90° Döndür" aria-label="Sola 90 derece döndür">
+                                <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" style="pointer-events: none;">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 14l-4-4 4-4"></path>
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 10h11a4 4 0 110 8h-1"></path>
+                                </svg>
+                            </button>
+                            <button type="button" class="mini-icon-btn" data-action="rotate-right" title="Sağa 90° Döndür" aria-label="Sağa 90 derece döndür">
+                                <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" style="pointer-events: none;">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 14l4-4-4-4"></path>
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 10H8a4 4 0 100 8h1"></path>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
                 </div>
 
                 <div class="card-controls">
@@ -2432,7 +3042,7 @@
                             <span>Yakınlaştırma (Zoom)</span>
                             <span id="zoom-val-${item.id}" class="slider-val">${item.zoom.toFixed(1)}x</span>
                         </div>
-                        <input type="range" id="slider-zoom-${item.id}" data-action="adjust" data-prop="zoom" min="1.0" max="2.4" step="0.1" value="${item.zoom}">
+                        <input type="range" id="slider-zoom-${item.id}" data-action="adjust" data-prop="zoom" min="1.0" max="2.4" step="0.1" value="${item.zoom}" aria-label="Yakınlaştırma">
                     </div>
 
                     <div class="slider-group">
@@ -2440,7 +3050,7 @@
                             <span>Dikey Konum (Baş Payı)</span>
                             <span id="offsetY-val-${item.id}" class="slider-val">${item.offsetY}</span>
                         </div>
-                        <input type="range" id="slider-offsetY-${item.id}" data-action="adjust" data-prop="offsetY" min="-50" max="50" value="${item.offsetY}">
+                        <input type="range" id="slider-offsetY-${item.id}" data-action="adjust" data-prop="offsetY" min="-50" max="50" value="${item.offsetY}" aria-label="Dikey konum">
                     </div>
 
                     <div class="slider-group">
@@ -2448,7 +3058,7 @@
                             <span>Yatay Konum</span>
                             <span id="offsetX-val-${item.id}" class="slider-val">${item.offsetX}</span>
                         </div>
-                        <input type="range" id="slider-offsetX-${item.id}" data-action="adjust" data-prop="offsetX" min="-50" max="50" value="${item.offsetX}">
+                        <input type="range" id="slider-offsetX-${item.id}" data-action="adjust" data-prop="offsetX" min="-50" max="50" value="${item.offsetX}" aria-label="Yatay konum">
                     </div>
                 </div>
 
@@ -2469,7 +3079,7 @@
             return card;
         }
 
-        // Merkezi Event Delegation (Global scope bağımlılığını ortadan kaldırır)
+        // Merkezi Event Delegation
         previewGrid.addEventListener('click', (e) => {
             const actionEl = e.target.closest('[data-action]');
             if (!actionEl) return;
@@ -2481,6 +3091,8 @@
             if (action === 'remove-photo') removePhoto(id);
             else if (action === 'reset-single') resetSingleItem(id);
             else if (action === 'download-single') downloadSinglePhoto(id);
+            else if (action === 'rotate-left') rotatePhoto(id, -90);
+            else if (action === 'rotate-right') rotatePhoto(id, 90);
         });
 
         previewGrid.addEventListener('input', (e) => {
@@ -2504,11 +3116,88 @@
             else if (action === 'rename-item') handleRenameItem(id, actionEl.value);
         });
 
+        // Önizleme üzerinde sürükle-konumlandır (Pointer Pan)
+        let activeDragState = null;
+
+        previewGrid.addEventListener('pointerdown', (e) => {
+            const wrapper = e.target.closest('.preview-wrapper');
+            if (!wrapper || isExportingZip) return;
+            const card = wrapper.closest('.photo-card');
+            if (!card) return;
+            const id = parseInt(card.dataset.id, 10);
+            const item = photoItems.find(p => p.id === id);
+            if (!item) return;
+
+            activeDragState = {
+                id,
+                startX: e.clientX,
+                startY: e.clientY,
+                baseOffsetX: item.offsetX,
+                baseOffsetY: item.offsetY,
+                pointerId: e.pointerId,
+                wrapper
+            };
+            if (wrapper.setPointerCapture) {
+                try { wrapper.setPointerCapture(e.pointerId); } catch (_) {}
+            }
+        });
+
+        previewGrid.addEventListener('pointermove', (e) => {
+            if (!activeDragState) return;
+            const item = photoItems.find(p => p.id === activeDragState.id);
+            if (!item) return;
+
+            const dx = e.clientX - activeDragState.startX;
+            const dy = e.clientY - activeDragState.startY;
+            const sensitivity = 0.65 / Math.max(1, item.zoom * 0.7);
+
+            item.offsetX = Math.max(-50, Math.min(50, Math.round(activeDragState.baseOffsetX - dx * sensitivity)));
+            item.offsetY = Math.max(-50, Math.min(50, Math.round(activeDragState.baseOffsetY - dy * sensitivity)));
+
+            enqueuePhotoProcess(item).then(() => {
+                updateCardUI(item);
+                updateStats();
+            });
+        });
+
+        function clearDragState(e) {
+            if (!activeDragState) return;
+            if (activeDragState.wrapper && activeDragState.wrapper.releasePointerCapture) {
+                try { activeDragState.wrapper.releasePointerCapture(activeDragState.pointerId); } catch (_) {}
+            }
+            activeDragState = null;
+        }
+
+        previewGrid.addEventListener('pointerup', clearDragState);
+        previewGrid.addEventListener('pointercancel', clearDragState);
+
+        // Önizleme üzerinde fare tekerleği ile yakınlaştırma (Wheel Zoom)
+        previewGrid.addEventListener('wheel', (e) => {
+            const wrapper = e.target.closest('.preview-wrapper');
+            if (!wrapper || isExportingZip) return;
+            e.preventDefault();
+            const card = wrapper.closest('.photo-card');
+            if (!card) return;
+            const id = parseInt(card.dataset.id, 10);
+            const item = photoItems.find(p => p.id === id);
+            if (!item) return;
+
+            const delta = e.deltaY < 0 ? 0.1 : -0.1;
+            const nextZoom = Math.max(1.0, Math.min(2.4, Math.round((item.zoom + delta) * 10) / 10));
+            if (nextZoom === item.zoom) return;
+
+            item.zoom = nextZoom;
+            enqueuePhotoProcess(item).then(() => {
+                updateCardUI(item);
+                updateStats();
+            });
+        }, { passive: false });
+
         function handleRenameItem(id, rawNewName) {
             const item = photoItems.find(p => p.id === id);
             if (!item) return;
 
-            const prefixedBase = enforceEOkulPrefix(rawNewName);
+            const prefixedBase = enforceOutputPrefix(rawNewName);
             const folderScope = item.folderPath ? `${item.folderPath.toLowerCase()}/` : '';
 
             const existingKeys = new Set(
@@ -2541,6 +3230,17 @@
             if (folderEl) folderEl.value = cleaned;
 
             handleRenameItem(id, item.outputName);
+            applyGalleryFilters();
+        }
+
+        async function rotatePhoto(id, deltaDeg) {
+            const item = photoItems.find(p => p.id === id);
+            if (!item || isExportingZip) return;
+
+            item.rotation = ((item.rotation || 0) + deltaDeg + 360) % 360;
+            await enqueuePhotoProcess(item);
+            updateCardUI(item);
+            updateStats();
         }
 
         async function handleItemAdjust(id, prop, value) {
@@ -2548,17 +3248,20 @@
             if (!item || isExportingZip) return;
 
             if (prop === 'offsetY') {
-                item.offsetY = parseInt(value, 10);
-                document.getElementById(`offsetY-val-${id}`).textContent = item.offsetY;
+                item.offsetY = parseIntSafe(value, item.offsetY);
+                const el = document.getElementById(`offsetY-val-${id}`);
+                if (el) el.textContent = item.offsetY;
             } else if (prop === 'offsetX') {
-                item.offsetX = parseInt(value, 10);
-                document.getElementById(`offsetX-val-${id}`).textContent = item.offsetX;
+                item.offsetX = parseIntSafe(value, item.offsetX);
+                const el = document.getElementById(`offsetX-val-${id}`);
+                if (el) el.textContent = item.offsetX;
             } else if (prop === 'zoom') {
-                item.zoom = parseFloat(value);
-                document.getElementById(`zoom-val-${id}`).textContent = `${item.zoom.toFixed(1)}x`;
+                item.zoom = parseFloatSafe(value, item.zoom);
+                const el = document.getElementById(`zoom-val-${id}`);
+                if (el) el.textContent = `${item.zoom.toFixed(1)}x`;
             }
 
-            await processSinglePhoto(item);
+            await enqueuePhotoProcess(item);
             updateCardUI(item);
             updateStats();
         }
@@ -2568,10 +3271,11 @@
             if (!item || isExportingZip) return;
 
             item.offsetX = 0;
-            item.offsetY = parseInt(globalOffsetYInput.value, 10) || -22;
-            item.zoom = parseFloat(globalZoomInput.value) || 1.0;
+            item.offsetY = parseIntSafe(globalOffsetYInput.value, -22);
+            item.zoom = parseFloatSafe(globalZoomInput.value, 1.0);
+            item.rotation = 0;
 
-            await processSinglePhoto(item);
+            await enqueuePhotoProcess(item);
             updateCardUI(item);
             updateStats();
         }
@@ -2589,7 +3293,7 @@
             const sliderX = document.getElementById(`slider-offsetX-${item.id}`);
             const sliderZ = document.getElementById(`slider-zoom-${item.id}`);
 
-            if (imgEl) {
+            if (imgEl && item.previewUrl) {
                 imgEl.src = item.previewUrl;
                 imgEl.style.aspectRatio = `${item.width} / ${item.height}`;
             }
@@ -2660,7 +3364,7 @@
                 for (let i = 0; i < photoItems.length; i++) {
                     const item = photoItems[i];
                     if (item.blob) {
-                        const prefixedBase = enforceEOkulPrefix(item.outputName);
+                        const prefixedBase = enforceOutputPrefix(item.outputName);
                         const folderPrefix = (preserveFolders && item.folderPath)
                             ? `${sanitizeFolderPath(item.folderPath)}/`
                             : '';
@@ -2722,18 +3426,18 @@
 
         function updateUIState() {
             const hasItems = photoItems.length > 0;
-            if (hasItems) {
-                emptyGuide.classList.add('hidden');
-            } else {
-                emptyGuide.classList.remove('hidden');
-            }
+            emptyGuide.classList.toggle('hidden', hasItems);
             setBusyLock(isExportingZip);
             updateStats();
+            applyGalleryFilters();
         }
 
         function updateStats() {
             const total = photoItems.length;
             headerPhotoCount.textContent = total;
+
+            const warnCount = photoItems.filter(item => !item.isCompliant).length;
+            warnCountBadge.textContent = warnCount;
 
             if (total === 0) {
                 headerTotalSize.textContent = '0 KB';
@@ -2770,13 +3474,9 @@
             headerProgressPill.classList.remove('show');
         }
 
-        function escapeHtml(str) {
-            const div = document.createElement('div');
-            div.textContent = str;
-            return div.innerHTML;
-        }
-
+        loadPrefs();
         updateSpecBadge();
+        updateDropPrefixHint();
     </script>
 </body>
 </html>

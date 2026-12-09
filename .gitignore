@@ -1,0 +1,21 @@
+# İşletim Sistemi ve Editör Artıkları
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+
+# Bağımlılıklar ve Derleme Çıktıları
+node_modules/
+dist/
+build/
+coverage/
+
+# IDE Yapılandırmaları
+.vscode/
+.idea/
+
+# Günlük ve Geçici Dosyalar
+*.log
+.env
+.env.local

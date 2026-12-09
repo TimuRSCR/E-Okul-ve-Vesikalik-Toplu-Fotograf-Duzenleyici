@@ -1,22 +1,39 @@
-<img width="1499" height="1098" alt="Untitled" src="https://github.com/user-attachments/assets/39e342cd-f3f6-47c3-bf82-0655d0016a7c" />
+<img width="1499" height="1098" alt="e-Okul ve Vesikalık Toplu Fotoğraf Düzenleyici" src="https://github.com/user-attachments/assets/39e342cd-f3f6-47c3-bf82-0655d0016a7c" />
 
 # e-Okul ve Vesikalık Toplu Fotoğraf Düzenleyici
 
-**%100 tarayıcı içi** ve **tam çevrimdışı** çalışan, **KVKK uyumlu** toplu fotoğraf boyutlandırma, kadrajlama ve arşivleme aracı. Harici bir sunucuya veya CDN'e ihtiyaç duymadan tüm görüntü işleme ve ZIP paketleme işlemlerini doğrudan kullanıcının tarayıcısında gerçekleştirir.
+![Lisans](https://img.shields.io/badge/Lisans-MIT-blue.svg)
+![Çevrimdışı](https://img.shields.io/badge/%C3%87evrimd%C4%B1%C5%9F%C4%B1-%25100%20Yerel-10b981.svg)
+![Bağımlılık](https://img.shields.io/badge/Ba%C4%9F%C4%B1ml%C4%B1l%C4%B1k-S%C4%B1f%C4%B1r%20(Vanilla%20JS)-0b3b8c.svg)
+![Teknoloji](https://img.shields.io/badge/Motor-HTML5%20Canvas%20%2B%20Web%20Worker-d48817.svg)
 
+**%100 tarayıcı içi** ve **tam çevrimdışı** çalışan, **KVKK uyumlu** toplu fotoğraf boyutlandırma, kadrajlama ve arşivleme aracı. Harici bir sunucuya, CDN'e veya üçüncü parti kütüphaneye ihtiyaç duymadan tüm görüntü işleme ve ZIP paketleme işlemlerini doğrudan kullanıcının tarayıcısında gerçekleştirir.
+
+> **Canlı Demo (GitHub Pages):** [timurscr.github.io/E-Okul-ve-Vesikalik-Toplu-Fotograf-Duzenleyici](https://timurscr.github.io/E-Okul-ve-Vesikalik-Toplu-Fotograf-Duzenleyici/)  
 > **Geliştirici / Derleyen:** Timur SEÇER ([GitHub: @TimuRSCR](https://github.com/TimuRSCR))
+
+---
 
 ## Öne Çıkan Özellikler
 
-- **Tam Çevrimdışı ve KVKK Uyumlu:** Tek bir `.html` dosyasından oluşur. Fotoğraflar hiçbir sunucuya gönderilmez; tüm işlemler HTML5 Canvas ve Web Worker ile yerel cihazda yapılır.
-- **Hazır ve Özel Ölçü Profilleri:** e-Okul, biyometrik, standart vesikalık veya özel piksel değerleriyle tek tıkla yeniden boyutlandırma.
-- **Akıllı KB Optimizasyonu (İkili Arama + Meta Dolgu):**
-  - Üst sınırı aşan fotoğraflar, ikili arama (binary search) yöntemiyle en uygun JPEG kalitesine sıkıştırılır.
-  - Alt sınırın altında kalan sade görsellerin pikselleri bozulmadan, güvenli JPEG `COM (0xFFFE)` meta segmenti ile hedef KB seviyesine tamamlanır.
-- **Dinamik Yüz & Göz Hizası Rehberi:** Her kartta seçilen en-boy oranına göre dinamik ölçeklenen SVG yüz ovali ve göz hizası çizgisi bulunur.
-- **Toplu ve Tekil Kadraj İnce Ayarı:** Tüm fotoğraflara varsayılan baş payı (dikey konum) ve yakınlaştırma (zoom) uygulanabilir; ayrıca her fotoğraf kartı üzerinde ayrı ayrı yakınlaştırma (`1.0x – 2.4x`), dikey ve yatay konum (`-50 / +50`) ayarı yapılabilir.
-- **Sınıf Klasörlerini Tanıma ve Koruma:** Sürükle-bırak veya klasör seçimiyle alt klasörler (`9-A`, `10-B` vb.) otomatik algılanır. Tüm dosya adlarına otomatik `e-Okul_` ön eki eklenir (ör. `1045.png` → `e-Okul_1045.jpg`).
+- **Tam Çevrimdışı ve KVKK Uyumlu:** Tek bir `index.html` dosyasından oluşur; hiçbir harici script veya CDN içermez. Fotoğraflar hiçbir sunucuya gönderilmez; tüm işlemler HTML5 Canvas ve Web Worker ile yerel cihazda yapılır.
+- **Hazır ve Özel Ölçü Profilleri:** e-Okul (`133 × 171 px`), e-Okul Yüksek Oran (`266 × 342 px`), Biyometrik (`591 × 709 px`), Standart Vesikalık (`531 × 709 px`) veya `30 – 4000 px` arası özel ölçüler.
+- **Doğrudan Kadraj & 90° Döndürme:**
+  - Önizleme görseli üzerinde **sürükle-konumlandır (drag-to-pan)** ve **fare tekerleğiyle yakınlaştırma (wheel-to-zoom)** desteği.
+  - Her fotoğraf kartında **Sola / Sağa 90° Döndürme** butonları.
+  - Her kartta dinamik ölçeklenen SVG **Yüz ve Göz Hizası Rehberi** ile kaydırıcı tabanlı (`1.0x – 2.4x` zoom, `-50 / +50` dikey ve yatay konum) hassas ayar.
+- **Akıllı KB Optimizasyonu (İkili Arama + Çoklu Meta Dolgu):**
+  - Üst sınırı aşan fotoğraflar ikili arama (binary search) yöntemiyle en uygun JPEG kalitesine sıkıştırılır.
+  - Alt sınırın altında kalan sade görsellerin pikselleri bozulmadan, güvenli JPEG `COM (0xFFFE)` meta segment(ler)i ile hedef KB seviyesine tamamlanır.
+- **Sınıf Klasörlerini Tanıma ve Özelleştirilebilir Ön Ek:**
+  - Sürükle-bırak veya klasör seçimiyle alt klasörler (`9-A`, `10-B` vb.) otomatik algılanır.
+  - Varsayılan olarak `e-Okul_` ön eki eklenir; isteğe bağlı olarak sol panelden ön ek değiştirilebilir veya kapatılabilir.
+- **Arama, Uyarı Filtresi, Karanlık Mod ve Ayar Hafızası:**
+  - Galeri içi anlık dosya/sınıf arama ve `Tümü / Uyarılar` filtresi.
+  - Aydınlık / Karanlık tema desteği (`prefers-color-scheme` uyumlu) ve `localStorage` ile kalıcı ayar hafızası.
 - **Web Worker Tabanlı PKZIP Motoru:** Arayüzü dondurmadan arka planda CRC32 hesaplayarak tüm fotoğrafları `sınıf/e-Okul_dosya.jpg` yapısında `e-Okul_Fotograflar.zip` olarak indirir.
+
+---
 
 ## Desteklenen Ölçü ve Boyut Modları
 
@@ -34,17 +51,39 @@
 - **Desteklenen Giriş Formatları:** `JPG / JPEG`, `PNG`, `WEBP`, `BMP`
 - **Çıkış Formatı:** `JPEG (.jpg)`
 
+---
+
 ## Kullanım
 
-1. `E-Okul ve Vesikalık Toplu Fotoğraf Düzenleyici.html` dosyasını bilgisayarınıza indirin ve modern bir tarayıcıda (Chrome, Edge, Firefox vb.) açın.
-2. Sol paneldeki **Ölçü ve Kalite Ayarları** bölümünden hedef piksel ölçüsünü ve KB aralığını seçin.
+1. [index.html](index.html) dosyasını bilgisayarınıza indirin (veya GitHub Pages bağlantısını açın) ve modern bir tarayıcıda (Chrome, Edge, Firefox vb.) çalıştırın.
+2. Sol paneldeki **Ölçü ve Kalite Ayarları** bölümünden hedef piksel ölçüsünü, KB aralığını ve isterseniz çıkış dosya ön ekini seçin.
 3. Sağ alandaki yükleme kutusuna fotoğrafları veya sınıf klasörlerini sürükleyip bırakın (alternatif olarak **Fotoğrafları Seç** veya **Klasör Seç** butonlarını kullanın).
-4. Gerekirse kartlar üzerinden dosya adını, sınıf etiketini veya kadraj ayarlarını düzenleyin.
+4. Gerekirse kartlar üzerinden dosya adını, sınıf etiketini, 90° yönünü veya sürükle-bırak / kaydırıcı kadraj ayarlarını düzenleyin.
 5. Sağ üstteki **Tümünü ZIP Olarak İndir** butonuna tıklayarak arşivi indirin (dilerseniz kartlardan tekil indirme de yapabilirsiniz).
+
+---
 
 ## Teknik Mimari
 
-- **Ön Yüz:** Saf HTML5, CSS3 (değişken tabanlı tasarım sistemi) ve Vanilla JavaScript (sıfır harici bağımlılık).
-- **Bellek Yönetimi:** Yüksek adetli toplu işlemlerde bellek yükünü azaltmak için tek bir paylaşımlı `<canvas>` havuzu ve `createImageBitmap` kullanılır.
+- **Ön Yüz:** Saf HTML5, CSS3 (açık/koyu tema değişkenli tasarım sistemi) ve Vanilla JavaScript (sıfır harici bağımlılık, CSP uyumlu).
+- **Bellek ve Eşzamanlılık Yönetimi:** Sıralı render kuyruğu ile korunan tek paylaşımlı `<canvas>` havuzu ve `createImageBitmap` kullanılır; ekstra bellek ayırmadan 90°/180°/270° döndürme dönüşümleri doğrudan çizim sırasında uygulanır.
 - **Dosya Sistemi Erişimi:** Modern tarayıcılarda `showDirectoryPicker` ve `getAsFileSystemHandle` API'leri, diğer tarayıcılarda ise `webkitGetAsEntry` yedeği ile özyinelemeli klasör taraması yapılır.
 - **Arşivleme:** Inline Blob URL üzerinden çalışan yerleşik Web Worker PKZIP motoru; Worker desteklenmeyen ortamlarda otomatik olarak yerel akış tabanlı yedek moda geçer.
+
+---
+
+## Doğrulama ve Testler
+
+Proje sıfır bağımlılıklı otomatik doğrulama ve birim testleri içerir:
+
+- **Node.js CI Doğrulama Betiği:**
+  ```bash
+  node tests/validate.mjs
+  ```
+- **Tarayıcı İçi Test Sayfası:** `tests/test.html` dosyasını doğrudan tarayıcınızda açarak birim testlerini çalıştırabilirsiniz.
+
+---
+
+## Lisans
+
+Bu proje [MIT Lisansı](LICENSE) altında lisanslanmıştır.
