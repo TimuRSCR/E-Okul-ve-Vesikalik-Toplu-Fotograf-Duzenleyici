@@ -2,6 +2,8 @@
 
 # e-Okul ve Vesikalık Toplu Fotoğraf Düzenleyici
 
+[![Uygulamayı Tarayıcıda Aç](https://img.shields.io/badge/Uygulamay%C4%B1_Taray%C4%B1c%C4%B1da_A%C3%A7-timurscr.github.io%2FeOkul-059669?style=for-the-badge)](https://timurscr.github.io/eOkul/)
+
 ![Lisans](https://img.shields.io/badge/Lisans-MIT-blue.svg)
 ![Çevrimdışı](https://img.shields.io/badge/%C3%87evrimd%C4%B1%C5%9F%C4%B1-%25100%20Yerel-10b981.svg)
 ![Bağımlılık](https://img.shields.io/badge/Ba%C4%9F%C4%B1ml%C4%B1l%C4%B1k-S%C4%B1f%C4%B1r%20(Vanilla%20JS)-0b3b8c.svg)
@@ -55,7 +57,8 @@
 
 ## Kullanım
 
-1. [index.html](index.html) dosyasını bilgisayarınıza indirin (veya GitHub Pages bağlantısını açın) ve modern bir tarayıcıda (Chrome, Edge, Firefox vb.) çalıştırın.
+1. **Tek Tıkla Kullanım (GitHub Pages):** [https://timurscr.github.io/eOkul/](https://timurscr.github.io/eOkul/) bağlantısına tıklayın; uygulama doğrudan tarayıcınızda açılıp çalışır (fotoğraflarınız yine %100 yerel cihazda işlenir, sunucuya gönderilmez).  
+   **İnternetsiz / Yerel Kullanım:** İsterseniz [index.html](index.html) dosyasını bilgisayarınıza indirip doğrudan tarayıcınızda açabilirsiniz.
 2. Sol paneldeki **Ölçü ve Kalite Ayarları** bölümünden hedef piksel ölçüsünü, KB aralığını ve isterseniz çıkış dosya ön ekini seçin.
 3. Sağ alandaki yükleme kutusuna fotoğrafları veya sınıf klasörlerini sürükleyip bırakın (alternatif olarak **Fotoğrafları Seç** veya **Klasör Seç** butonlarını kullanın).
 4. Gerekirse kartlar üzerinden dosya adını, sınıf etiketini, 90° yönünü veya sürükle-bırak / kaydırıcı kadraj ayarlarını düzenleyin.
