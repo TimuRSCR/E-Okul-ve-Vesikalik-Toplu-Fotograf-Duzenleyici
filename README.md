@@ -9,7 +9,7 @@
 
 **%100 tarayıcı içi** ve **tam çevrimdışı** çalışan, **KVKK uyumlu** toplu fotoğraf boyutlandırma, kadrajlama ve arşivleme aracı. Harici bir sunucuya, CDN'e veya üçüncü parti kütüphaneye ihtiyaç duymadan tüm görüntü işleme ve ZIP paketleme işlemlerini doğrudan kullanıcının tarayıcısında gerçekleştirir.
 
-> **Canlı Demo (GitHub Pages):** [timurscr.github.io/E-Okul-ve-Vesikalik-Toplu-Fotograf-Duzenleyici](https://timurscr.github.io/E-Okul-ve-Vesikalik-Toplu-Fotograf-Duzenleyici/)  
+> **Canlı Demo (GitHub Pages):** [timurscr.github.io/eOkul](https://timurscr.github.io/eOkul/)  
 > **Geliştirici / Derleyen:** Timur SEÇER ([GitHub: @TimuRSCR](https://github.com/TimuRSCR))
 
 ---
