@@ -4,7 +4,7 @@
 
 [![Uygulamayı Tarayıcıda Aç](https://img.shields.io/badge/Uygulamay%C4%B1_Taray%C4%B1c%C4%B1da_A%C3%A7-timurscr.github.io%2FeOkul-059669?style=for-the-badge)](https://timurscr.github.io/eOkul/)
 
-![Lisans](https://img.shields.io/badge/Lisans-MIT-blue.svg)
+[![Lisans: CC BY-NC-SA 4.0](https://img.shields.io/badge/Lisans-CC%20BY--NC--SA%204.0-blue.svg)](LICENSE)
 [![CI](https://github.com/TimuRSCR/eOkul/actions/workflows/ci.yml/badge.svg)](https://github.com/TimuRSCR/eOkul/actions/workflows/ci.yml)
 ![Çevrimdışı](https://img.shields.io/badge/%C3%87evrimd%C4%B1%C5%9F%C4%B1-%25100%20Yerel-10b981.svg)
 ![Bağımlılık](https://img.shields.io/badge/Ba%C4%9F%C4%B1ml%C4%B1l%C4%B1k-S%C4%B1f%C4%B1r%20(Vanilla%20JS)-0b3b8c.svg)
@@ -88,6 +88,14 @@ Proje sıfır bağımlılıklı otomatik doğrulama ve birim testleri içerir:
 
 ---
 
-## Lisans
+## Lisans ve Telif Hakları
 
-Bu proje [MIT Lisansı](LICENSE) altında lisanslanmıştır.
+**Copyright &copy; 2026 Timur SEÇER ([GitHub: @TimuRSCR](https://github.com/TimuRSCR))**
+
+Bu proje **[Creative Commons Atıf-TicariOlmayan-AynıLisanslaPaylaş 4.0 Uluslararası (CC BY-NC-SA 4.0)](LICENSE)** lisansı ile korunmaktadır. Ayrıntılı bildirimler için [NOTICE](NOTICE) dosyasını inceleyebilirsiniz.
+
+- **Ücretsiz ve Açık Kullanım:** Bireysel, akademik ve okul/eğitim amaçlı tüm kullanımlar tamamen ücretsizdir.
+- **Geliştiricilere Açık (ShareAlike):** Geliştiriciler depoyu forklayabilir, hata düzeltebilir, yeni özellik ekleyebilir ve Pull Request gönderebilir; ancak oluşturulan tüm türev çalışmalar da **aynı lisansla (CC BY-NC-SA 4.0)** ve açık kaynak olarak paylaşılmalıdır (kapalı kaynak ürüne dönüştürülemez).
+- **Atıf ve Değişiklik Bildirimi:** Özgün yazar (`Timur SEÇER / @TimuRSCR`) ve kaynak bağlantısı korunmalı, yapılan değişiklikler açıkça belirtilmelidir.
+- **Ticari Kullanım Yasağı:** Yazarın yazılı izni olmadan ticari satış, ücretli abonelik/SaaS veya ticari paketleme amacıyla kullanılamaz.
+- **Marka / Onay Koruması ve Garanti Reddi:** Yazarın adı türev ürünleri onaylıyormuş gibi kullanılamaz; yazılım **"OLDUĞU GİBİ"** sunulur ve garanti verilmez.

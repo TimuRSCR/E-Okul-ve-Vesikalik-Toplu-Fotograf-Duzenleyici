@@ -1,21 +1,57 @@
-MIT License
+Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0)
 
-Copyright (c) 2026 Timur
+SPDX-License-Identifier: CC-BY-NC-SA-4.0
+Copyright (c) 2026 Timur SEÇER (@TimuRSCR)
+Kaynak / Source: https://github.com/TimuRSCR/eOkul
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+================================================================================
+ÖZET VE TEMEL HAKLAR (LEGAL SUMMARY)
+================================================================================
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+Bu yazılım ve kaynak kodu ("Eser"), aşağıdaki koşullara uymanız şartıyla
+ücretsiz olarak paylaşılabilir, incelenebilir, geliştirilebilir ve uyarlanabilir:
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+1. ATIF VE DEĞİŞİKLİK BİLDİRİMİ (Attribution - BY)
+   - Eseri veya türevlerini paylaşırken özgün yazar olarak Timur SEÇER (@TimuRSCR)
+     adını, telif hakkı bildirimini, bu lisans bağlantısını ve kaynak deposunu
+     (https://github.com/TimuRSCR/eOkul) görünür biçimde korumalısınız.
+   - Eser üzerinde herhangi bir değişiklik, ekleme veya uyarlama yaparsanız,
+     değişiklik yaptığınızı açıkça belirtmeli ve telif/katkı bildirimlerini
+     (bkz. NOTICE dosyası) muhafaza etmelisiniz.
+
+2. TİCARİ KULLANIM YASAĞI (NonCommercial - NC)
+   - Özgün telif hakkı sahibinin (Timur SEÇER) yazılı izni olmaksızın bu Eser
+     veya türevleri öncelikli olarak ticari kazanç, ücretli satış, abonelik,
+     ücretli SaaS hizmeti veya ticari paketleme amacıyla kullanılamaz,
+     satılamaz ve dağıtılamaz.
+   - Bireysel, akademik ve kamu/okul içi eğitim amaçlı ücretsiz kullanım serbesttir.
+   - Ticari lisanslama talepleri için: https://github.com/TimuRSCR
+
+3. AYNI LİSANSLA PAYLAŞIM / COPYLEFT (ShareAlike - SA)
+   - Bu kodu geliştirir, iyileştirir veya üzerine yeni özellikler eklerseniz
+     ("Uyarlanmış Materyal"), oluşturduğunuz türev çalışmayı da mutlaka aynı
+     lisans altında (CC BY-NC-SA 4.0) ve açık kaynak olarak dağıtmalısınız.
+   - Türev çalışmalar kapalı kaynak ticari ürüne dönüştürülemez veya daha
+     kısıtlayıcı bir lisansla yeniden lisanslanamaz.
+
+4. MARKA, İSİM VE ONAY KORUMASI (No Endorsement / Trademark Non-Grant)
+   - Bu lisans, yazarın veya kurumların adını, logosunu ya da ticari markasını
+     ürününüzü veya hizmetinizi onaylıyormuş gibi kullanma hakkı vermez.
+
+5. GARANTİ REDDİ VE SORUMLULUK SINIRLAMASI (AS-IS Disclaimer)
+   - Eser "OLDUĞU GİBİ" (AS-IS) sunulur; açık veya zımni hiçbir garanti
+     verilmez. Kullanımdan doğabilecek doğrudan veya dolaylı hiçbir zarardan
+     telif hakkı sahibi sorumlu tutulamaz.
+
+================================================================================
+TAM YASAL METİN (FULL LEGAL CODE)
+================================================================================
+
+Bu lisansın bağlayıcı tam yasal metni Creative Commons Attribution-NonCommercial-
+ShareAlike 4.0 International Public License metnidir:
+
+https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode
+
+Bu Eseri kopyalayarak, değiştirerek, dağıtarak veya katkı (Pull Request)
+göndererek yukarıdaki koşulları ve Creative Commons CC BY-NC-SA 4.0 tam yasal
+metnini kabul etmiş sayılırsınız.

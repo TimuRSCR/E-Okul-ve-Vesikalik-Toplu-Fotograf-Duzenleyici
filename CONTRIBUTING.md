@@ -24,3 +24,10 @@ Ayrıca `tests/test.html` dosyasını bir tarayıcıda açarak tarayıcı içi b
 2. Değişikliklerinizi yapın ve `node tests/validate.mjs` komutunun hatasız geçtiğini doğrulayın.
 3. Gerekliyse `README.md` ve `CHANGELOG.md` dosyalarını güncelleyin.
 4. Açıklayıcı bir başlık ve test özetini içeren Pull Request gönderin.
+
+## Katkı ve Lisans Koşulları
+
+Geliştiricilerin kodu iyileştirmesi, hata düzeltmesi ve yeni özellikler önermesi memnuniyetle karşılanır:
+
+- Bu projeye gönderdiğiniz tüm katkılar (Pull Request / yama / kod iyileştirmeleri), projenin [CC BY-NC-SA 4.0 lisansı](LICENSE) ve [NOTICE](NOTICE) hükümleri kapsamında kabul edilir.
+- Kodun açık, topluluk yararına ve ticari olmayan paylaşım ilkeleri altında kalması için türev çalışmalar da aynı lisansla paylaşılmalıdır.
