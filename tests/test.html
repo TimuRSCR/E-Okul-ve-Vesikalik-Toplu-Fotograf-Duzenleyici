@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tarayıcı İçi Birim Testleri — e-Okul Fotoğraf Düzenleyici</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background: #f8fafc;
+            color: #0f172a;
+            max-width: 820px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+        h1 { font-size: 1.25rem; color: #0b3b8c; }
+        .summary {
+            padding: 0.85rem 1rem;
+            border-radius: 0.75rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+        .pass { background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0; }
+        .fail { background: #fff1f2; color: #be123c; border: 1px solid #fecdd3; }
+        ul { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 0.5rem; }
+        li {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 0.65rem;
+            padding: 0.65rem 0.9rem;
+            font-size: 0.9rem;
+        }
+        iframe { display: none; }
+    </style>
+</head>
+<body>
+    <h1>e-Okul Fotoğraf Düzenleyici — Tarayıcı İçi Test Paketi</h1>
+    <div id="summary" class="summary">Testler çalıştırılıyor...</div>
+    <ul id="results"></ul>
+    <iframe id="appFrame" src="../index.html"></iframe>
+
+    <script>
+        const resultsEl = document.getElementById('results');
+        const summaryEl = document.getElementById('summary');
+        const appFrame = document.getElementById('appFrame');
+
+        const cases = [];
+        function test(name, fn) {
+            cases.push({ name, fn });
+        }
+
+        function assertEqual(actual, expected, msg) {
+            if (actual !== expected) {
+                throw new Error(`${msg || 'Değer uyuşmuyor'}: beklenen=${expected}, gelen=${actual}`);
+            }
+        }
+
+        appFrame.addEventListener('load', async () => {
+            const win = appFrame.contentWindow;
+
+            test('parseIntSafe("0", -22) sıfır değerini korumalıdır', () => {
+                assertEqual(win.parseIntSafe('0', -22), 0);
+                assertEqual(win.parseIntSafe('gecersiz', -22), -22);
+            });
+
+            test('escapeHtml tüm HTML özel karakterlerini güvenli hale getirmelidir', () => {
+                const out = win.escapeHtml(`<a href="x" title='y'>&</a>`);
+                assertEqual(out, '&lt;a href=&quot;x&quot; title=&#39;y&#39;&gt;&amp;&lt;/a&gt;');
+            });
+
+            test('sanitizeFolderPath yol traversal segmentlerini temizlemelidir', () => {
+                assertEqual(win.sanitizeFolderPath('../9-A\\alt/../'), '9-A/alt');
+            });
+
+            test('computeCrc32 IEEE 802.3 vektörünü doğru hesaplamalıdır', () => {
+                const crc = win.computeCrc32(new TextEncoder().encode('123456789'));
+                assertEqual(crc, 0xCBF43926);
+            });
+
+            test('buildZipArchive geçerli PKZIP (PK\\x03\\x04 ve EOCD) çıktısı üretmelidir', async () => {
+                const blob = win.buildZipArchive([
+                    { path: '9-A/e-Okul_101.jpg', data: new Uint8Array([0xFF, 0xD8, 0xFF, 0xD9]), timestamp: Date.now() }
+                ]);
+                const buf = new Uint8Array(await blob.arrayBuffer());
+                const dv = new DataView(buf.buffer);
+                assertEqual(dv.getUint32(0, true), 0x04034b50, 'Local header imzası');
+                assertEqual(dv.getUint32(buf.length - 22, true), 0x06054b50, 'EOCD imzası');
+            });
+
+            test('padJpegWithComSegment hedef boyutu aşmadan çoklu segment eklemelidir', async () => {
+                const fakeJpeg = new Blob([new Uint8Array([0xFF, 0xD8, 0xFF, 0xD9])], { type: 'image/jpeg' });
+                const padded = await win.padJpegWithComSegment(fakeJpeg, 70000);
+                if (padded.size < 69990 || padded.size > 70000) {
+                    throw new Error(`Beklenen aralık dışı boyut: ${padded.size}`);
+                }
+            });
+
+            let passed = 0;
+            for (const tc of cases) {
+                const li = document.createElement('li');
+                try {
+                    await tc.fn();
+                    passed++;
+                    li.textContent = `✅ ${tc.name}`;
+                } catch (err) {
+                    li.textContent = `❌ ${tc.name} — ${err.message}`;
+                    li.style.color = '#be123c';
+                }
+                resultsEl.appendChild(li);
+            }
+
+            const allOk = passed === cases.length;
+            summaryEl.className = `summary ${allOk ? 'pass' : 'fail'}`;
+            summaryEl.textContent = `${passed} / ${cases.length} test başarıyla geçti.`;
+        });
+    </script>
+</body>
+</html>
