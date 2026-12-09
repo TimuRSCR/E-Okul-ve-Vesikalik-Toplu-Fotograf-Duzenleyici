@@ -11,12 +11,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Depoyu İndir
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
 
       - name: Node.js Kurulumu
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v6
         with:
-          node-version: "20"
+          node-version: "24"
 
       - name: Statik Doğrulama ve Birim Testlerini Çalıştır
         run: node tests/validate.mjs
