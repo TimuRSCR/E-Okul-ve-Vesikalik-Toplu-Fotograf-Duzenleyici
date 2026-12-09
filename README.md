@@ -5,6 +5,7 @@
 [![Uygulamayı Tarayıcıda Aç](https://img.shields.io/badge/Uygulamay%C4%B1_Taray%C4%B1c%C4%B1da_A%C3%A7-timurscr.github.io%2FeOkul-059669?style=for-the-badge)](https://timurscr.github.io/eOkul/)
 
 ![Lisans](https://img.shields.io/badge/Lisans-MIT-blue.svg)
+[![CI](https://github.com/TimuRSCR/eOkul/actions/workflows/ci.yml/badge.svg)](https://github.com/TimuRSCR/eOkul/actions/workflows/ci.yml)
 ![Çevrimdışı](https://img.shields.io/badge/%C3%87evrimd%C4%B1%C5%9F%C4%B1-%25100%20Yerel-10b981.svg)
 ![Bağımlılık](https://img.shields.io/badge/Ba%C4%9F%C4%B1ml%C4%B1l%C4%B1k-S%C4%B1f%C4%B1r%20(Vanilla%20JS)-0b3b8c.svg)
 ![Teknoloji](https://img.shields.io/badge/Motor-HTML5%20Canvas%20%2B%20Web%20Worker-d48817.svg)
